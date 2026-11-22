@@ -6,12 +6,17 @@ publish = false
 description = "pulsar.gameplay: the gameplay roles as scene defaults, and a default player character the input plugin drives"
 
 [features]
+# The plugin as a library of its own, loaded by the editor from plugins/editor:
+# cargo build -p <this package> --release --features dll
+dll = ["editor", "dep:plugin_editor_api", "plugin_editor_api/editor", "plugin_editor_api/shared-dylibs"]
 # The plugin has no editor-only registration (a level's role pickers are
 # World Settings', built from the registered roles); the installed set enables
 # `editor` on every root.
 editor = []
 
 [dependencies]
+# The plugin library's editor plugin entry point (feature `dll`).
+plugin_editor_api = { workspace = true, optional = true }
 # The plugin's descriptor and its build.
 pulsar_plugins = { workspace = true }
 # The plugin's folder (`FileProvider`), served from embedded files.
@@ -30,3 +35,7 @@ tracing = { workspace = true }
 
 [lints]
 workspace = true
+
+# Also the plugin as a library of its own (feature `dll`, loaded by the editor).
+[lib]
+crate-type = ["cdylib", "rlib"]
