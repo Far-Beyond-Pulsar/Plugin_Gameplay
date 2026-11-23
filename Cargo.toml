@@ -1,6 +1,6 @@
 [package]
 name = "gameplay_plugin"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 publish = false
 description = "pulsar.gameplay: the gameplay roles as scene defaults, and a default player character the input plugin drives"
