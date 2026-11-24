@@ -24,7 +24,7 @@
       "slot_id": "1a9e4c68-5d27-4b03-8f71-3c6e0b9a2d58",
       "class_name": "CameraComponent",
       "enabled": true,
-      "data": {}
+      "data": { "eye_offset": [0.0, 0.7, 0.0], "arm_length": 0.0, "pitch_min_deg": -80.0, "pitch_max_deg": 80.0 }
     }
   ]
 }

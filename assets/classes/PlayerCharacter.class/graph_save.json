@@ -1043,7 +1043,8 @@
               }
             },
             "connected_to": [
-              "c21"
+              "c21",
+              "c29"
             ]
           },
           {
@@ -1459,6 +1460,193 @@
             "name": "exec_out",
             "pin_type": "Output",
             "data_type": "Execution",
+            "connected_to": [
+              "c28"
+            ]
+          }
+        ]
+      },
+      "lk_pitch_rate": {
+        "id": "lk_pitch_rate",
+        "node_type": "get_pitch_rate",
+        "position": {
+          "x": 640.0,
+          "y": 3840.0
+        },
+        "properties": {},
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "value",
+            "name": "pitch_rate",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c30"
+            ]
+          }
+        ]
+      },
+      "lk_pitch_scale": {
+        "id": "lk_pitch_scale",
+        "node_type": "native::Vec2::scale",
+        "position": {
+          "x": 1080.0,
+          "y": 3840.0
+        },
+        "properties": {},
+        "inputs": [
+          {
+            "id": "v",
+            "name": "v",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "Vec2",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c29"
+            ]
+          },
+          {
+            "id": "k",
+            "name": "k",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c30"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "result",
+            "name": "result",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "Vec2",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c31"
+            ]
+          }
+        ]
+      },
+      "lk_pitch_y": {
+        "id": "lk_pitch_y",
+        "node_type": "native::Vec2::y",
+        "position": {
+          "x": 1520.0,
+          "y": 3840.0
+        },
+        "properties": {},
+        "inputs": [
+          {
+            "id": "v",
+            "name": "v",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "Vec2",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c31"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "result",
+            "name": "result",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c32"
+            ]
+          }
+        ]
+      },
+      "lk_pitch": {
+        "id": "lk_pitch",
+        "node_type": "comp_call::CameraComponent::add_pitch",
+        "position": {
+          "x": 2400.0,
+          "y": 3840.0
+        },
+        "properties": {},
+        "inputs": [
+          {
+            "id": "exec",
+            "name": "exec",
+            "pin_type": "Input",
+            "data_type": "Execution",
+            "connected_to": [
+              "c28"
+            ]
+          },
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "CameraComponent",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "degrees",
+            "name": "degrees",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "f32",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c32"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "name": "exec_out",
+            "pin_type": "Output",
+            "data_type": "Execution",
             "connected_to": []
           }
         ]
@@ -1680,6 +1868,46 @@
         "target_node": "lk_set",
         "target_pin": "rotation",
         "connection_type": "Data"
+      },
+      {
+        "id": "c28",
+        "source_node": "lk_set",
+        "source_pin": "exec_out",
+        "target_node": "lk_pitch",
+        "target_pin": "exec",
+        "connection_type": "Execution"
+      },
+      {
+        "id": "c29",
+        "source_node": "lk",
+        "source_pin": "Value",
+        "target_node": "lk_pitch_scale",
+        "target_pin": "v",
+        "connection_type": "Data"
+      },
+      {
+        "id": "c30",
+        "source_node": "lk_pitch_rate",
+        "source_pin": "value",
+        "target_node": "lk_pitch_scale",
+        "target_pin": "k",
+        "connection_type": "Data"
+      },
+      {
+        "id": "c31",
+        "source_node": "lk_pitch_scale",
+        "source_pin": "result",
+        "target_node": "lk_pitch_y",
+        "target_pin": "v",
+        "connection_type": "Data"
+      },
+      {
+        "id": "c32",
+        "source_node": "lk_pitch_y",
+        "source_pin": "result",
+        "target_node": "lk_pitch",
+        "target_pin": "degrees",
+        "connection_type": "Data"
       }
     ],
     "metadata": {
@@ -1806,14 +2034,14 @@
       },
       {
         "id": "sec_look",
-        "text": "5. LOOK  (IA_Look: a 2D axis from the mouse or the right stick)\nThe horizontal turn is scaled by the turn_rate variable (negative: moving right turns right; flip its sign to invert)\nand added to this object's yaw. The character walks along the way it faces, so turning steers it. Looking up\nand down needs a camera rig on top of this, which the character does not have yet.",
+        "text": "5. LOOK  (IA_Look: a 2D axis from the mouse or the right stick)\nThe horizontal turn is scaled by the turn_rate variable (negative: moving right turns right; flip its sign to invert)\nand added to this object's yaw. The character walks along the way it faces, so turning steers it. The vertical\nturn is scaled by pitch_rate (negative inverts) and added to the Camera component's pitch, which the camera holds\nbetween its pitch_min_deg and pitch_max_deg.",
         "position": [
           -40.0,
           2980.0
         ],
         "size": [
           3000.0,
-          1020.0
+          1500.0
         ],
         "color": [
           0.2,
@@ -1829,7 +2057,11 @@
           "lk_delta",
           "lk_get",
           "lk_add",
-          "lk_set"
+          "lk_set",
+          "lk_pitch_rate",
+          "lk_pitch_scale",
+          "lk_pitch_y",
+          "lk_pitch"
         ]
       }
     ],
@@ -1900,6 +2132,19 @@
       },
       "default_value": "-1.0",
       "description": "Degrees of yaw per unit of IA_Look X. Negative turns right when the axis is positive."
+    },
+    {
+      "id": "v_pitch",
+      "name": "pitch_rate",
+      "data_type": {
+        "Data": {
+          "base_type": "f64",
+          "wrappers": [],
+          "is_wildcard": false
+        }
+      },
+      "default_value": "1.0",
+      "description": "Degrees of camera pitch per unit of IA_Look Y. Positive looks up when the axis is positive; negative inverts."
     }
   ],
   "editor_state": {
