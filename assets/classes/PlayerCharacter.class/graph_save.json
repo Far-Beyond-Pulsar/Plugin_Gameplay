@@ -1044,7 +1044,7 @@
             },
             "connected_to": [
               "c20",
-              "c25"
+              "c21"
             ]
           },
           {
@@ -1088,38 +1088,11 @@
           }
         ]
       },
-      "lk_rate": {
-        "id": "lk_rate",
-        "node_type": "get_turn_rate",
+      "lk_x": {
+        "id": "lk_x",
+        "node_type": "native::Vec2::x",
         "position": {
           "x": 640.0,
-          "y": 3120.0
-        },
-        "properties": {},
-        "inputs": [],
-        "outputs": [
-          {
-            "id": "value",
-            "name": "turn_rate",
-            "pin_type": "Output",
-            "data_type": {
-              "Data": {
-                "base_type": "f64",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c21"
-            ]
-          }
-        ]
-      },
-      "lk_scale": {
-        "id": "lk_scale",
-        "node_type": "native::Vec2::scale",
-        "position": {
-          "x": 1080.0,
           "y": 3120.0
         },
         "properties": {},
@@ -1138,21 +1111,6 @@
             "connected_to": [
               "c20"
             ]
-          },
-          {
-            "id": "k",
-            "name": "k",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "f64",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c21"
-            ]
           }
         ],
         "outputs": [
@@ -1162,7 +1120,7 @@
             "pin_type": "Output",
             "data_type": {
               "Data": {
-                "base_type": "Vec2",
+                "base_type": "f64",
                 "wrappers": [],
                 "is_wildcard": false
               }
@@ -1173,12 +1131,12 @@
           }
         ]
       },
-      "lk_yaw": {
-        "id": "lk_yaw",
-        "node_type": "native::Vec2::x",
+      "lk_y": {
+        "id": "lk_y",
+        "node_type": "native::Vec2::y",
         "position": {
-          "x": 1520.0,
-          "y": 3120.0
+          "x": 640.0,
+          "y": 3480.0
         },
         "properties": {},
         "inputs": [
@@ -1194,7 +1152,7 @@
               }
             },
             "connected_to": [
-              "c22"
+              "c21"
             ]
           }
         ],
@@ -1218,10 +1176,10 @@
       },
       "lk_turn": {
         "id": "lk_turn",
-        "node_type": "comp_call::CharacterComponent::add_control_yaw",
+        "node_type": "comp_call::CharacterComponent::add_look",
         "position": {
-          "x": 2400.0,
-          "y": 3480.0
+          "x": 1400.0,
+          "y": 3120.0
         },
         "properties": {},
         "inputs": [
@@ -1250,8 +1208,23 @@
             "connected_to": []
           },
           {
-            "id": "degrees",
-            "name": "degrees",
+            "id": "x",
+            "name": "x",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "f32",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": [
+              "c22"
+            ]
+          },
+          {
+            "id": "y",
+            "name": "y",
             "pin_type": "Input",
             "data_type": {
               "Data": {
@@ -1262,193 +1235,6 @@
             },
             "connected_to": [
               "c23"
-            ]
-          }
-        ],
-        "outputs": [
-          {
-            "id": "exec_out",
-            "name": "exec_out",
-            "pin_type": "Output",
-            "data_type": "Execution",
-            "connected_to": [
-              "c24"
-            ]
-          }
-        ]
-      },
-      "lk_pitch_rate": {
-        "id": "lk_pitch_rate",
-        "node_type": "get_pitch_rate",
-        "position": {
-          "x": 640.0,
-          "y": 3840.0
-        },
-        "properties": {},
-        "inputs": [],
-        "outputs": [
-          {
-            "id": "value",
-            "name": "pitch_rate",
-            "pin_type": "Output",
-            "data_type": {
-              "Data": {
-                "base_type": "f64",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c26"
-            ]
-          }
-        ]
-      },
-      "lk_pitch_scale": {
-        "id": "lk_pitch_scale",
-        "node_type": "native::Vec2::scale",
-        "position": {
-          "x": 1080.0,
-          "y": 3840.0
-        },
-        "properties": {},
-        "inputs": [
-          {
-            "id": "v",
-            "name": "v",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "Vec2",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c25"
-            ]
-          },
-          {
-            "id": "k",
-            "name": "k",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "f64",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c26"
-            ]
-          }
-        ],
-        "outputs": [
-          {
-            "id": "result",
-            "name": "result",
-            "pin_type": "Output",
-            "data_type": {
-              "Data": {
-                "base_type": "Vec2",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c27"
-            ]
-          }
-        ]
-      },
-      "lk_pitch_y": {
-        "id": "lk_pitch_y",
-        "node_type": "native::Vec2::y",
-        "position": {
-          "x": 1520.0,
-          "y": 3840.0
-        },
-        "properties": {},
-        "inputs": [
-          {
-            "id": "v",
-            "name": "v",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "Vec2",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c27"
-            ]
-          }
-        ],
-        "outputs": [
-          {
-            "id": "result",
-            "name": "result",
-            "pin_type": "Output",
-            "data_type": {
-              "Data": {
-                "base_type": "f64",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c28"
-            ]
-          }
-        ]
-      },
-      "lk_pitch": {
-        "id": "lk_pitch",
-        "node_type": "comp_call::CharacterComponent::add_control_pitch",
-        "position": {
-          "x": 2400.0,
-          "y": 3840.0
-        },
-        "properties": {},
-        "inputs": [
-          {
-            "id": "exec",
-            "name": "exec",
-            "pin_type": "Input",
-            "data_type": "Execution",
-            "connected_to": [
-              "c24"
-            ]
-          },
-          {
-            "id": "component_ref",
-            "name": "component_ref",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "CharacterComponent",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": []
-          },
-          {
-            "id": "degrees",
-            "name": "degrees",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "f32",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c28"
             ]
           }
         ],
@@ -1620,72 +1406,32 @@
         "id": "c20",
         "source_node": "lk",
         "source_pin": "Value",
-        "target_node": "lk_scale",
+        "target_node": "lk_x",
         "target_pin": "v",
         "connection_type": "Data"
       },
       {
         "id": "c21",
-        "source_node": "lk_rate",
-        "source_pin": "value",
-        "target_node": "lk_scale",
-        "target_pin": "k",
+        "source_node": "lk",
+        "source_pin": "Value",
+        "target_node": "lk_y",
+        "target_pin": "v",
         "connection_type": "Data"
       },
       {
         "id": "c22",
-        "source_node": "lk_scale",
+        "source_node": "lk_x",
         "source_pin": "result",
-        "target_node": "lk_yaw",
-        "target_pin": "v",
+        "target_node": "lk_turn",
+        "target_pin": "x",
         "connection_type": "Data"
       },
       {
         "id": "c23",
-        "source_node": "lk_yaw",
+        "source_node": "lk_y",
         "source_pin": "result",
         "target_node": "lk_turn",
-        "target_pin": "degrees",
-        "connection_type": "Data"
-      },
-      {
-        "id": "c24",
-        "source_node": "lk_turn",
-        "source_pin": "exec_out",
-        "target_node": "lk_pitch",
-        "target_pin": "exec",
-        "connection_type": "Execution"
-      },
-      {
-        "id": "c25",
-        "source_node": "lk",
-        "source_pin": "Value",
-        "target_node": "lk_pitch_scale",
-        "target_pin": "v",
-        "connection_type": "Data"
-      },
-      {
-        "id": "c26",
-        "source_node": "lk_pitch_rate",
-        "source_pin": "value",
-        "target_node": "lk_pitch_scale",
-        "target_pin": "k",
-        "connection_type": "Data"
-      },
-      {
-        "id": "c27",
-        "source_node": "lk_pitch_scale",
-        "source_pin": "result",
-        "target_node": "lk_pitch_y",
-        "target_pin": "v",
-        "connection_type": "Data"
-      },
-      {
-        "id": "c28",
-        "source_node": "lk_pitch_y",
-        "source_pin": "result",
-        "target_node": "lk_pitch",
-        "target_pin": "degrees",
+        "target_pin": "y",
         "connection_type": "Data"
       }
     ],
@@ -1813,7 +1559,7 @@
       },
       {
         "id": "sec_look",
-        "text": "5. LOOK  (IA_Look: a 2D axis from the mouse or the right stick)\nBoth axes go to the Character component's CONTROL ROTATION (the controller's view direction), nothing else: the\nhorizontal turn is scaled by turn_rate (negative: moving right turns right) and added to the control yaw; the vertical\nturn is scaled by pitch_rate (negative inverts) and added to the control pitch, held between the character's\nview_pitch_min and view_pitch_max. The camera follows the control rotation and the move axes are walked relative to\nits yaw; whether the body turns with it (Use Controller Rotation Yaw) or toward its movement (Orient Rotation To\nMovement) are the Character component's own options.",
+        "text": "5. LOOK  (IA_Look: a 2D axis from the mouse or the right stick)\nBoth axes go to the Character component's CONTROL ROTATION (the controller's view direction), nothing else: the\nCharacter component turns it by its look_degrees_per_unit (yaw negative: moving right turns right; pitch negative\ninverts), the pitch held between view_pitch_min and view_pitch_max. The camera follows the control rotation and the move axes are walked relative to\nits yaw; whether the body turns with it (Use Controller Rotation Yaw) or toward its movement (Orient Rotation To\nMovement) are the Character component's own options.",
         "position": [
           -40.0,
           2980.0
@@ -1830,14 +1576,9 @@
         ],
         "contained_node_ids": [
           "lk",
-          "lk_rate",
-          "lk_scale",
-          "lk_yaw",
-          "lk_turn",
-          "lk_pitch_rate",
-          "lk_pitch_scale",
-          "lk_pitch_y",
-          "lk_pitch"
+          "lk_x",
+          "lk_y",
+          "lk_turn"
         ]
       }
     ],
@@ -1895,32 +1636,6 @@
       },
       "default_value": "7.0",
       "description": "Metres per second while IA_Sprint is held."
-    },
-    {
-      "id": "v_turn",
-      "name": "turn_rate",
-      "data_type": {
-        "Data": {
-          "base_type": "f64",
-          "wrappers": [],
-          "is_wildcard": false
-        }
-      },
-      "default_value": "-1.0",
-      "description": "Degrees of yaw per unit of IA_Look X. Negative turns right when the axis is positive."
-    },
-    {
-      "id": "v_pitch",
-      "name": "pitch_rate",
-      "data_type": {
-        "Data": {
-          "base_type": "f64",
-          "wrappers": [],
-          "is_wildcard": false
-        }
-      },
-      "default_value": "1.0",
-      "description": "Degrees of camera pitch per unit of IA_Look Y. Positive looks up when the axis is positive; negative inverts."
     }
   ],
   "editor_state": {
