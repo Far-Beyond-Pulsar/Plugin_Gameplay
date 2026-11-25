@@ -11,5 +11,7 @@ root = "gameplay_plugin"
 # it: by contract, so the plugin links none of their crates.
 requires = [
     { id = "pulsar.input.classes" },
-    { id = "pulsar.character.classes" },
+    # Version 2: the control-rotation methods (add_control_yaw, add_control_pitch) the default character's graph calls.
+    # An older character library is refused here, by name, instead of failing the pack step.
+    { id = "pulsar.character.classes", version = 2 },
 ]
