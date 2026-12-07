@@ -13,7 +13,7 @@ register the gameplay roles as scene defaults.
   Character trait. A level selects it in World Settings > Player Character and
   the roles system spawns it like any other class. A level that selects no
   character spawns none: the free camera is the only fallback.
-- **An input setup like Unreal's.** `input/` holds the actions `IA_Move`,
+- **An input-action setup.** `input/` holds the actions `IA_Move`,
   `IA_Look`, `IA_Jump` and `IA_Sprint` and the mapping `IMC_Default` (WASD or the
   left stick, mouse or right stick, Space or the bottom face button, Shift or
   the left stick click). The character's Player Input component uses that
