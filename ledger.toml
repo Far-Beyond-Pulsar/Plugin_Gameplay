@@ -1,0 +1,16 @@
+# The gameplay plugin's rows of the SceneDB closure ledger (Pulsar-Native#1035,
+# #1606): its classes. `cargo test -p scene_inventory` checks them. The columns
+# are described in Pulsar-Native's crates/core/scene_inventory/ledger.toml.
+
+# ── Exposed component classes ───────────────────────────────────
+
+[[class]]
+name = "HealthComponent"
+category = "Gameplay"
+world_registered = true
+own_gpu_columns = false
+owner = "gameplay_plugin"
+disposition = "non-render gameplay data (Pulsar-Native#2542): hit points; its lifecycle hears Damage on the object's channel and publishes HealthChanged and Died. No GPU data"
+target_contract = "Phase 5; 04-state-notifications.md"
+test = "plugins/installed/tests/game_loop.rs"
+status = "unverified"

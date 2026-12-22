@@ -1,6 +1,6 @@
 //! Gameplay (`pulsar.gameplay`): the gameplay roles as scene defaults.
 //!
-//! Its one job. It registers the four roles a level assigns classes to (Game
+//! It registers `HealthComponent` (`health`) and the four roles a level assigns classes to (Game
 //! Mode, Game State, Player Controller, Player Character: `roles`) and ships
 //! the default player character as a class (`files`): `PlayerCharacter.class`,
 //! mounted read-only at `plugins/Gameplay/classes/`, an implementer of the
@@ -12,7 +12,7 @@
 //! (IA_Move, IA_Look, IA_Jump, IA_Sprint, IA_Crouch from the shipped IMC_Default mapping) on its
 //! own Player Input component and drives its `CharacterComponent` and transform.
 //!
-//! The plugin owns no object kind and links no other plugin's crate: it
+//! The plugin links no other plugin's crate: it
 //! requires the input and character `class` contracts (`pulsar-plugin.toml`)
 //! and reaches their classes by name. The role ids, trait ids and the
 //! possession that routes the mapping to the pawn are the engine's
@@ -24,11 +24,12 @@
 //! This crate is the plugin's root: [`build`] registers everything.
 
 pub mod files;
+pub mod health;
 pub mod roles;
 
 pulsar_plugins::installed!("pulsar-plugin.toml", build);
 
-/// Everything the plugin registers: the four roles, its folder with the default
+/// Everything the plugin registers: the four roles, the health component, its folder with the default
 /// player character class, and the bridge from input actions to the pawn.
 pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
     // The icon the editor shows beside this plugin (Extensions window).
@@ -39,6 +40,7 @@ pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
         bytes: include_bytes!("../icon.png"),
     });
     roles::build(p);
+    health::build(p);
     p.add(files::provider(p.origin()));
 }
 

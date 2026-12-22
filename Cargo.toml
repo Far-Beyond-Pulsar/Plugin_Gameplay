@@ -23,7 +23,7 @@ pulsar_plugins = { workspace = true }
 engine_fs = { workspace = true }
 # The roles (`RoleRegistration`) and the engine's role and trait ids.
 pulsar_traits = { workspace = true }
-# The role default and tick phase registrations.
+# The role default and tick phase registrations, and the health component's class spec.
 engine_backend = { path = "../../../crates/core/engine_backend", default-features = false, features = ["render"] }
 # The default character is a scene object with components placed by class name.
 pulsar_scenedb = { workspace = true }
@@ -31,6 +31,10 @@ pulsar_world_registry = { workspace = true }
 # The input events the character is driven by, heard on the hub.
 pulsar_events = { workspace = true }
 serde_json = { workspace = true }
+# Its class: `#[engine_class]` and `#[world_component]`.
+engine_class_derive = { workspace = true }
+pulsar_reflection = { workspace = true }
+serde = { workspace = true }
 tracing = { workspace = true }
 
 [lints]
