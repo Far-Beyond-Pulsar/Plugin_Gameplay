@@ -46,22 +46,29 @@ pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use pulsar_traits::roles::RoleRegistration;
 
+    /// Every registration of the plugin names this root, so it resolves to
+    /// the plugin's id.
     #[test]
     fn every_registration_resolves_to_the_plugin() {
-        let plugin = pulsar_plugins::installed()
-            .iter()
-            .find(|plugin| plugin.id == "pulsar.gameplay")
-            .expect("the plugin is installed");
-        let origin = plugin.root.as_str();
-        let roles: Vec<_> = pulsar_traits::roles::roles()
-            .into_iter()
-            .filter(|role| role.origin == origin)
+        // Not `roles()`: that keeps one role per id, and a workspace test
+        // build gives the engine its own four (`pulsar_traits/test-roles`).
+        let roles: Vec<_> = pulsar_plugins::registered::<RoleRegistration>()
+            .filter(|role| role.origin == pulsar_plugins::origin!())
             .map(|role| role.id)
             .collect();
         assert_eq!(roles.len(), 4, "{roles:?}");
-        let _ = build;
+        for summary in pulsar_plugins::contributions()
+            .into_iter()
+            .filter(|summary| summary.origin == pulsar_plugins::origin!())
+        {
+            assert_eq!(
+                pulsar_plugins::plugin_of(summary.origin).map(|plugin| plugin.id.as_str()),
+                Some("pulsar.gameplay"),
+                "{summary:?}"
+            );
+        }
     }
 }
 
