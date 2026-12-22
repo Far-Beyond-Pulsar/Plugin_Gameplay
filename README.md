@@ -13,6 +13,10 @@ register the gameplay roles as scene defaults.
   Character trait. A level selects it in World Settings > Player Character and
   the roles system spawns it like any other class. A level that selects no
   character spawns none: the free camera is the only fallback.
+- **Health.** `HealthComponent` hears `Damage` (`game::apply_damage`) on its
+  object and raises `HealthChanged` and `Died` events. The match rules around it
+  (respawn, End Match, Restart Level) are engine script nodes
+  (`.agents/GAMEPLAY_FRAMEWORK_PLAN.md` in Pulsar-Native).
 - **An input-action setup.** `input/` holds the actions `IA_Move`,
   `IA_Look`, `IA_Jump`, `IA_Sprint` and `IA_Crouch` and the mapping `IMC_Default`
   (WASD or the left stick, mouse or right stick, Space or the bottom face button,
