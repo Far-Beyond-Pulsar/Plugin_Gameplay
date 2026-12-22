@@ -21,6 +21,7 @@ pub const FILES: &[engine_fs::EmbeddedFile] = engine_fs::embedded_files!("assets
     "input/actions/IA_Look.inputaction",
     "input/actions/IA_Jump.inputaction",
     "input/actions/IA_Sprint.inputaction",
+    "input/actions/IA_Crouch.inputaction",
     "input/mappings/IMC_Default.inputmap",
 );
 
@@ -28,8 +29,8 @@ pub const FILES: &[engine_fs::EmbeddedFile] = engine_fs::embedded_files!("assets
 /// store for the role when this character is selected.
 pub const PLAYER_CHARACTER_GRAPH: &str = "plugins/Gameplay/classes/PlayerCharacter.class/graph_save.json";
 
-/// The mapping the character's Player Input component uses (IA_Move, IA_Look, IA_Jump
-/// and IA_Sprint, in the plugin's `input/` folder).
+/// The mapping the character's Player Input component uses (IA_Move, IA_Look, IA_Jump,
+/// IA_Sprint and IA_Crouch, in the plugin's `input/` folder).
 pub const DEFAULT_MAPPING: &str = "plugins/Gameplay/input/mappings/IMC_Default.inputmap";
 
 fn open(folder: PluginFolder) -> Arc<dyn FolderSource> {

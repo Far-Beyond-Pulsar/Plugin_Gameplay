@@ -14,12 +14,12 @@ register the gameplay roles as scene defaults.
   the roles system spawns it like any other class. A level that selects no
   character spawns none: the free camera is the only fallback.
 - **An input-action setup.** `input/` holds the actions `IA_Move`,
-  `IA_Look`, `IA_Jump` and `IA_Sprint` and the mapping `IMC_Default` (WASD or the
-  left stick, mouse or right stick, Space or the bottom face button, Shift or
-  the left stick click). The character's Player Input component uses that
-  mapping, and the character's own Blueprint handles the actions in five
-  commented sections: the trait, Move, Jump, Sprint and Look. It drives its
-  `CharacterComponent` (`set_move`, `request_jump`, `walk_speed`) and turns its
+  `IA_Look`, `IA_Jump`, `IA_Sprint` and `IA_Crouch` and the mapping `IMC_Default`
+  (WASD or the left stick, mouse or right stick, Space or the bottom face button,
+  Shift or the left stick click, C or the right face button). The character's Player Input component uses that
+  mapping, and the character's own Blueprint handles the actions in six
+  commented sections: the trait, Move, Jump, Sprint, Look and Crouch. It drives its
+  `CharacterComponent` (`set_move`, `request_jump`, `walk_speed`, `crouch`) and turns its
   transform for Look.
 
 The Blueprint is written by `plugins/installed/tests/regenerate_player_character_graph.rs`
@@ -30,5 +30,5 @@ The plugin requires the input and character `class` contracts and links neither
 crate.
 
 Not here yet: a player start (the pawn spawns at the origin), looking up and
-down (it needs a camera rig), crouch, and a way to copy the class into a project
+down (it needs a camera rig), and a way to copy the class into a project
 with one click.
