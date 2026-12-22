@@ -1247,6 +1247,252 @@
             "connected_to": []
           }
         ]
+      },
+      "cr": {
+        "id": "cr",
+        "node_type": "event::family::input.action:6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b05",
+        "position": {
+          "x": 0.0,
+          "y": 4700.0
+        },
+        "properties": {
+          "action": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b05",
+          "phases": "started,ongoing,triggered,completed,canceled",
+          "events": "Started=input::IA_Crouch.started,Ongoing=input::IA_Crouch.ongoing,Triggered=input::IA_Crouch.triggered,Completed=input::IA_Crouch.completed,Canceled=input::IA_Crouch.canceled",
+          "lowering": "Pressed=bool:value;Elapsed=f64:elapsed;TriggeredFor=f64:triggered_for;Entity=entity:entity",
+          "family": "input.action",
+          "title": "On IA_Crouch",
+          "component_type": "PlayerInputComponent",
+          "scope": "self"
+        },
+        "inputs": [
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "PlayerInputComponent",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ],
+        "outputs": [
+          {
+            "id": "Started",
+            "name": "Started",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": [
+              "c24"
+            ]
+          },
+          {
+            "id": "Ongoing",
+            "name": "Ongoing",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          },
+          {
+            "id": "Triggered",
+            "name": "Triggered",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": [
+              "c25"
+            ]
+          },
+          {
+            "id": "Completed",
+            "name": "Completed",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": [
+              "c26"
+            ]
+          },
+          {
+            "id": "Canceled",
+            "name": "Canceled",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": [
+              "c27"
+            ]
+          },
+          {
+            "id": "Pressed",
+            "name": "Pressed",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "bool",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "Elapsed",
+            "name": "Elapsed",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "TriggeredFor",
+            "name": "TriggeredFor",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "Entity",
+            "name": "Entity",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "Entity",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ]
+      },
+      "cr_down": {
+        "id": "cr_down",
+        "node_type": "comp_set_prop::CharacterComponent::crouch",
+        "position": {
+          "x": 640.0,
+          "y": 4700.0
+        },
+        "properties": {
+          "value": true
+        },
+        "inputs": [
+          {
+            "id": "exec",
+            "name": "exec",
+            "pin_type": "Input",
+            "data_type": "Execution",
+            "connected_to": [
+              "c24",
+              "c25"
+            ]
+          },
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "CharacterComponent",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "value",
+            "name": "value",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "bool",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "name": "exec_out",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          }
+        ]
+      },
+      "cr_up": {
+        "id": "cr_up",
+        "node_type": "comp_set_prop::CharacterComponent::crouch",
+        "position": {
+          "x": 640.0,
+          "y": 4960.0
+        },
+        "properties": {
+          "value": false
+        },
+        "inputs": [
+          {
+            "id": "exec",
+            "name": "exec",
+            "pin_type": "Input",
+            "data_type": "Execution",
+            "connected_to": [
+              "c26",
+              "c27"
+            ]
+          },
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "CharacterComponent",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "value",
+            "name": "value",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "bool",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "name": "exec_out",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          }
+        ]
       }
     },
     "connections": [
@@ -1433,6 +1679,38 @@
         "target_node": "lk_turn",
         "target_pin": "y",
         "connection_type": "Data"
+      },
+      {
+        "id": "c24",
+        "source_node": "cr",
+        "source_pin": "Started",
+        "target_node": "cr_down",
+        "target_pin": "exec",
+        "connection_type": "Execution"
+      },
+      {
+        "id": "c25",
+        "source_node": "cr",
+        "source_pin": "Triggered",
+        "target_node": "cr_down",
+        "target_pin": "exec",
+        "connection_type": "Execution"
+      },
+      {
+        "id": "c26",
+        "source_node": "cr",
+        "source_pin": "Completed",
+        "target_node": "cr_up",
+        "target_pin": "exec",
+        "connection_type": "Execution"
+      },
+      {
+        "id": "c27",
+        "source_node": "cr",
+        "source_pin": "Canceled",
+        "target_node": "cr_up",
+        "target_pin": "exec",
+        "connection_type": "Execution"
       }
     ],
     "metadata": {
@@ -1445,7 +1723,7 @@
     "comments": [
       {
         "id": "title",
-        "text": "DEFAULT PLAYER CHARACTER\nShipped with the Gameplay plugin (read-only: copy the .class folder into your project to edit it).\nThe Player Input component below uses the IMC_Default mapping, whose actions IA_Move, IA_Look, IA_Jump and IA_Sprint\nraise the events these sections handle, on this object only. Every action node offers all of its phases as exec\noutputs; only the ones wired here are listened to. The sections run top to bottom: the trait, Move, Jump, Sprint, Look.",
+        "text": "DEFAULT PLAYER CHARACTER\nShipped with the Gameplay plugin (read-only: copy the .class folder into your project to edit it).\nThe Player Input component below uses the IMC_Default mapping, whose actions IA_Move, IA_Look, IA_Jump, IA_Sprint\nand IA_Crouch raise the events these sections handle, on this object only. Every action node offers all of its phases as exec\noutputs; only the ones wired here are listened to. The sections run top to bottom: the trait, Move, Jump, Sprint, Look,\nCrouch.",
         "position": [
           -40.0,
           -330.0
@@ -1579,6 +1857,29 @@
           "lk_x",
           "lk_y",
           "lk_turn"
+        ]
+      },
+      {
+        "id": "sec_crouch",
+        "text": "6. CROUCH  (IA_Crouch: held)\nWhile held the character's crouch property is on: its controller gets its crouch_height, it walks at its\ncrouch_speed (sprint or not) and its camera comes down with it. Released, it stands up where there is room\nand stays low under a ceiling until it is out.",
+        "position": [
+          -40.0,
+          4540.0
+        ],
+        "size": [
+          1380.0,
+          760.0
+        ],
+        "color": [
+          0.25,
+          0.65,
+          0.35,
+          0.22
+        ],
+        "contained_node_ids": [
+          "cr",
+          "cr_down",
+          "cr_up"
         ]
       }
     ],

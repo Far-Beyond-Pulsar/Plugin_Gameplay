@@ -1,6 +1,6 @@
 {
   "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6c01",
-  "description": "The default player character's controls: WASD or the left stick to walk, the mouse or the right stick to turn, Space or the bottom face button to jump, Shift or the left stick click to sprint. Priority 0, the base layer.",
+  "description": "The default player character's controls: WASD or the left stick to walk, the mouse or the right stick to turn, Space or the bottom face button to jump, Shift or the left stick click to sprint, C or the right face button to crouch. Priority 0, the base layer.",
   "priority": 0,
   "categories": [
     {
@@ -90,6 +90,24 @@
           "triggers": [],
           "modifiers": [],
           "note": "Sprint on a pad."
+        },
+        {
+          "id": 12,
+          "key": "Keyboard.KeyC",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b05", "hint": "plugins/Gameplay/input/actions/IA_Crouch.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [],
+          "note": "Crouch while held. Not Ctrl: with the move keys it is an editor shortcut."
+        },
+        {
+          "id": 13,
+          "key": "Gamepad.FaceRight",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b05", "hint": "plugins/Gameplay/input/actions/IA_Crouch.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [],
+          "note": "Crouch on a pad."
         }
       ]
     },
