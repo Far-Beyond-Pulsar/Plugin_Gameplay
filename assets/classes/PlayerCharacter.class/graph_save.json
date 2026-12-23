@@ -696,7 +696,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c13"
+              "c11"
             ]
           },
           {
@@ -712,7 +712,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c14"
+              "c12"
             ]
           },
           {
@@ -721,7 +721,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c15"
+              "c13"
             ]
           },
           {
@@ -730,7 +730,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c16"
+              "c14"
             ]
           },
           {
@@ -787,68 +787,74 @@
           }
         ]
       },
-      "sp_fast_speed": {
-        "id": "sp_fast_speed",
-        "node_type": "get_sprint_speed",
+      "sp_fast": {
+        "id": "sp_fast",
+        "node_type": "comp_set_prop::CharacterComponent::sprint",
         "position": {
           "x": 640.0,
           "y": 2300.0
         },
-        "properties": {},
-        "inputs": [],
-        "outputs": [
+        "properties": {
+          "value": true
+        },
+        "inputs": [
           {
-            "id": "value",
-            "name": "sprint_speed",
-            "pin_type": "Output",
+            "id": "exec",
+            "name": "exec",
+            "pin_type": "Input",
+            "data_type": "Execution",
+            "connected_to": [
+              "c11",
+              "c12"
+            ]
+          },
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
             "data_type": {
               "Data": {
-                "base_type": "f64",
+                "base_type": "CharacterComponent",
                 "wrappers": [],
                 "is_wildcard": false
               }
             },
-            "connected_to": [
-              "c11"
-            ]
+            "connected_to": []
+          },
+          {
+            "id": "value",
+            "name": "value",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "bool",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "name": "exec_out",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
           }
         ]
       },
-      "sp_slow_speed": {
-        "id": "sp_slow_speed",
-        "node_type": "get_walk_speed",
+      "sp_slow": {
+        "id": "sp_slow",
+        "node_type": "comp_set_prop::CharacterComponent::sprint",
         "position": {
           "x": 640.0,
           "y": 2560.0
         },
-        "properties": {},
-        "inputs": [],
-        "outputs": [
-          {
-            "id": "value",
-            "name": "walk_speed",
-            "pin_type": "Output",
-            "data_type": {
-              "Data": {
-                "base_type": "f64",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c12"
-            ]
-          }
-        ]
-      },
-      "sp_fast": {
-        "id": "sp_fast",
-        "node_type": "comp_set_prop::CharacterComponent::walk_speed",
-        "position": {
-          "x": 1180.0,
-          "y": 2300.0
+        "properties": {
+          "value": false
         },
-        "properties": {},
         "inputs": [
           {
             "id": "exec",
@@ -879,72 +885,12 @@
             "pin_type": "Input",
             "data_type": {
               "Data": {
-                "base_type": "f32",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c11"
-            ]
-          }
-        ],
-        "outputs": [
-          {
-            "id": "exec_out",
-            "name": "exec_out",
-            "pin_type": "Output",
-            "data_type": "Execution",
-            "connected_to": []
-          }
-        ]
-      },
-      "sp_slow": {
-        "id": "sp_slow",
-        "node_type": "comp_set_prop::CharacterComponent::walk_speed",
-        "position": {
-          "x": 1180.0,
-          "y": 2560.0
-        },
-        "properties": {},
-        "inputs": [
-          {
-            "id": "exec",
-            "name": "exec",
-            "pin_type": "Input",
-            "data_type": "Execution",
-            "connected_to": [
-              "c15",
-              "c16"
-            ]
-          },
-          {
-            "id": "component_ref",
-            "name": "component_ref",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "CharacterComponent",
+                "base_type": "bool",
                 "wrappers": [],
                 "is_wildcard": false
               }
             },
             "connected_to": []
-          },
-          {
-            "id": "value",
-            "name": "value",
-            "pin_type": "Input",
-            "data_type": {
-              "Data": {
-                "base_type": "f32",
-                "wrappers": [],
-                "is_wildcard": false
-              }
-            },
-            "connected_to": [
-              "c12"
-            ]
           }
         ],
         "outputs": [
@@ -996,7 +942,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c17"
+              "c15"
             ]
           },
           {
@@ -1005,7 +951,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c18"
+              "c16"
             ]
           },
           {
@@ -1014,7 +960,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c19"
+              "c17"
             ]
           },
           {
@@ -1043,8 +989,8 @@
               }
             },
             "connected_to": [
-              "c20",
-              "c21"
+              "c18",
+              "c19"
             ]
           },
           {
@@ -1109,7 +1055,7 @@
               }
             },
             "connected_to": [
-              "c20"
+              "c18"
             ]
           }
         ],
@@ -1126,7 +1072,7 @@
               }
             },
             "connected_to": [
-              "c22"
+              "c20"
             ]
           }
         ]
@@ -1152,7 +1098,7 @@
               }
             },
             "connected_to": [
-              "c21"
+              "c19"
             ]
           }
         ],
@@ -1169,7 +1115,7 @@
               }
             },
             "connected_to": [
-              "c23"
+              "c21"
             ]
           }
         ]
@@ -1189,9 +1135,9 @@
             "pin_type": "Input",
             "data_type": "Execution",
             "connected_to": [
-              "c17",
-              "c18",
-              "c19"
+              "c15",
+              "c16",
+              "c17"
             ]
           },
           {
@@ -1219,7 +1165,7 @@
               }
             },
             "connected_to": [
-              "c22"
+              "c20"
             ]
           },
           {
@@ -1234,7 +1180,7 @@
               }
             },
             "connected_to": [
-              "c23"
+              "c21"
             ]
           }
         ],
@@ -1287,7 +1233,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c24"
+              "c22"
             ]
           },
           {
@@ -1303,7 +1249,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c25"
+              "c23"
             ]
           },
           {
@@ -1312,7 +1258,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c26"
+              "c24"
             ]
           },
           {
@@ -1321,7 +1267,7 @@
             "pin_type": "Output",
             "data_type": "Execution",
             "connected_to": [
-              "c27"
+              "c25"
             ]
           },
           {
@@ -1395,8 +1341,8 @@
             "pin_type": "Input",
             "data_type": "Execution",
             "connected_to": [
-              "c24",
-              "c25"
+              "c22",
+              "c23"
             ]
           },
           {
@@ -1453,8 +1399,8 @@
             "pin_type": "Input",
             "data_type": "Execution",
             "connected_to": [
-              "c26",
-              "c27"
+              "c24",
+              "c25"
             ]
           },
           {
@@ -1578,22 +1524,6 @@
       },
       {
         "id": "c11",
-        "source_node": "sp_fast_speed",
-        "source_pin": "value",
-        "target_node": "sp_fast",
-        "target_pin": "value",
-        "connection_type": "Data"
-      },
-      {
-        "id": "c12",
-        "source_node": "sp_slow_speed",
-        "source_pin": "value",
-        "target_node": "sp_slow",
-        "target_pin": "value",
-        "connection_type": "Data"
-      },
-      {
-        "id": "c13",
         "source_node": "sp",
         "source_pin": "Started",
         "target_node": "sp_fast",
@@ -1601,7 +1531,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c14",
+        "id": "c12",
         "source_node": "sp",
         "source_pin": "Triggered",
         "target_node": "sp_fast",
@@ -1609,7 +1539,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c15",
+        "id": "c13",
         "source_node": "sp",
         "source_pin": "Completed",
         "target_node": "sp_slow",
@@ -1617,7 +1547,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c16",
+        "id": "c14",
         "source_node": "sp",
         "source_pin": "Canceled",
         "target_node": "sp_slow",
@@ -1625,7 +1555,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c17",
+        "id": "c15",
         "source_node": "lk",
         "source_pin": "Started",
         "target_node": "lk_turn",
@@ -1633,7 +1563,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c18",
+        "id": "c16",
         "source_node": "lk",
         "source_pin": "Ongoing",
         "target_node": "lk_turn",
@@ -1641,7 +1571,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c19",
+        "id": "c17",
         "source_node": "lk",
         "source_pin": "Triggered",
         "target_node": "lk_turn",
@@ -1649,7 +1579,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c20",
+        "id": "c18",
         "source_node": "lk",
         "source_pin": "Value",
         "target_node": "lk_x",
@@ -1657,7 +1587,7 @@
         "connection_type": "Data"
       },
       {
-        "id": "c21",
+        "id": "c19",
         "source_node": "lk",
         "source_pin": "Value",
         "target_node": "lk_y",
@@ -1665,7 +1595,7 @@
         "connection_type": "Data"
       },
       {
-        "id": "c22",
+        "id": "c20",
         "source_node": "lk_x",
         "source_pin": "result",
         "target_node": "lk_turn",
@@ -1673,7 +1603,7 @@
         "connection_type": "Data"
       },
       {
-        "id": "c23",
+        "id": "c21",
         "source_node": "lk_y",
         "source_pin": "result",
         "target_node": "lk_turn",
@@ -1681,7 +1611,7 @@
         "connection_type": "Data"
       },
       {
-        "id": "c24",
+        "id": "c22",
         "source_node": "cr",
         "source_pin": "Started",
         "target_node": "cr_down",
@@ -1689,7 +1619,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c25",
+        "id": "c23",
         "source_node": "cr",
         "source_pin": "Triggered",
         "target_node": "cr_down",
@@ -1697,7 +1627,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c26",
+        "id": "c24",
         "source_node": "cr",
         "source_pin": "Completed",
         "target_node": "cr_up",
@@ -1705,7 +1635,7 @@
         "connection_type": "Execution"
       },
       {
-        "id": "c27",
+        "id": "c25",
         "source_node": "cr",
         "source_pin": "Canceled",
         "target_node": "cr_up",
@@ -1812,13 +1742,13 @@
       },
       {
         "id": "sec_sprint",
-        "text": "4. SPRINT  (IA_Sprint: held)\nWhile held the walk speed is the sprint speed; released or canceled it goes back to the walk speed. Both speeds are\nvariables of this class (Variables panel), so they are changed in one place.",
+        "text": "4. SPRINT  (IA_Sprint: held)\nWhile held the character's sprint property is on: it walks at its sprint_speed. Released or canceled, it walks at its\nwalk_speed again. Both speeds are the Character component's own.",
         "position": [
           -40.0,
           2140.0
         ],
         "size": [
-          1780.0,
+          1380.0,
           800.0
         ],
         "color": [
@@ -1829,8 +1759,6 @@
         ],
         "contained_node_ids": [
           "sp",
-          "sp_fast_speed",
-          "sp_slow_speed",
           "sp_fast",
           "sp_slow"
         ]
@@ -1911,34 +1839,7 @@
       "return_type": ""
     }
   ],
-  "variables": [
-    {
-      "id": "v_walk",
-      "name": "walk_speed",
-      "data_type": {
-        "Data": {
-          "base_type": "f64",
-          "wrappers": [],
-          "is_wildcard": false
-        }
-      },
-      "default_value": "4.0",
-      "description": "Metres per second at full input, restored when sprint ends."
-    },
-    {
-      "id": "v_sprint",
-      "name": "sprint_speed",
-      "data_type": {
-        "Data": {
-          "base_type": "f64",
-          "wrappers": [],
-          "is_wildcard": false
-        }
-      },
-      "default_value": "7.0",
-      "description": "Metres per second while IA_Sprint is held."
-    }
-  ],
+  "variables": [],
   "editor_state": {
     "open_tab_ids": [
       "main"

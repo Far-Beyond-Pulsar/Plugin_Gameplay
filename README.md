@@ -29,7 +29,7 @@ register the gameplay roles as scene defaults.
   Shift or the left stick click, C or the right face button). The character's Player Input component uses that
   mapping, and the character's own Blueprint handles the actions in six
   commented sections: the trait, Move, Jump, Sprint, Look and Crouch. It drives its
-  `CharacterComponent` (`set_move`, `request_jump`, `walk_speed`, `crouch`) and turns its
+  `CharacterComponent` (`set_move`, `request_jump`, `sprint`, `crouch`) and turns its
   transform for Look.
 
 The Blueprint is written by `plugins/installed/tests/regenerate_player_character_graph.rs`
