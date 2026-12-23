@@ -24,7 +24,7 @@ engine_fs = { workspace = true }
 # The roles (`RoleRegistration`) and the engine's role and trait ids.
 pulsar_traits = { workspace = true }
 # The role default and tick phase registrations, and the health component's class spec.
-engine_backend = { path = "../../../crates/core/engine_backend", default-features = false, features = ["render"] }
+engine_backend = { path = "../../../crates/core/engine_backend", default-features = false }
 # The default character is a scene object with components placed by class name.
 pulsar_scenedb = { workspace = true }
 pulsar_world_registry = { workspace = true }
