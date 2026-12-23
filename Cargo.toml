@@ -28,6 +28,8 @@ engine_backend = { path = "../../../crates/core/engine_backend", default-feature
 # The default character is a scene object with components placed by class name.
 pulsar_scenedb = { workspace = true }
 pulsar_world_registry = { workspace = true }
+# Whether this game decides damage (`replication::has_authority`).
+pulsar_class = { workspace = true }
 # The input events the character is driven by, heard on the hub.
 pulsar_events = { workspace = true }
 # Its events' registrations (`ComponentEventRegistration`).

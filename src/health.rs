@@ -7,8 +7,9 @@
 //! (damage, a method, a property), and `Died` (the object's channel and the
 //! global one) when it reaches 0. Nothing has to poll it.
 //!
-//! The component is the only thing that changes health from a `Damage` event, so
-//! a server-authoritative game has one place to decide it.
+//! In a multiplayer game the server decides: a client's component takes nothing
+//! from a `Damage` event, and says `HealthChanged` and `Died` when the server's
+//! values reach it.
 //!
 //! An object without the component subscribes to nothing and costs nothing. An
 //! instance's frame is a comparison; it writes only when something changed.
@@ -33,10 +34,10 @@ const DAMAGE_EVENT: &str = "Damage";
 #[serde(default)]
 pub struct HealthComponent {
     /// The most health the object can have.
-    #[property(min = 0.0, max = 1000000.0, step = 1.0, category = "Health")]
+    #[property(min = 0.0, max = 1000000.0, step = 1.0, category = "Health", replicated)]
     pub max_health: f32,
     /// What is left. 0 is dead: it takes no damage and no healing until revived.
-    #[property(min = 0.0, max = 1000000.0, step = 1.0, category = "Health")]
+    #[property(min = 0.0, max = 1000000.0, step = 1.0, category = "Health", replicated)]
     pub health: f32,
     /// Off: `Damage` does nothing (spawn protection, a shield). Healing still works.
     #[property(category = "Health")]
@@ -184,6 +185,9 @@ fn on_event(
         );
         return;
     };
+    if !pulsar_class::replication::has_authority(world) {
+        return;
+    }
     if let Some(mut health) = world.get_mut::<HealthComponent>(instance) {
         health.take(*amount, *instigator);
     }
