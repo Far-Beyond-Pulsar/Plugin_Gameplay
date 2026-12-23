@@ -15,10 +15,11 @@
 
 use engine_backend::scene::{ClassSpec, ComponentsBuilder};
 use engine_class_derive::{engine_class, world_component};
-use pulsar_events::builtin::{Died, HealthChanged};
-use pulsar_events::gamma::{Channel, DynValue};
+use pulsar_events::gamma::DynValue;
 use pulsar_scenedb::{Entity, World};
 use pulsar_world_registry::pulsar_component_lifecycle::{ActorCx, ActorTable};
+
+use crate::events::{DIED, HEALTH_CHANGED};
 
 /// The class name scripts and level files use.
 pub const HEALTH_CLASS_NAME: &str = "HealthComponent";
@@ -203,18 +204,18 @@ fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, _delta_second
         return;
     };
     let entity = cx.entity.bits();
-    cx.events.publish(
-        Channel::Entity(entity),
-        HealthChanged {
-            entity,
-            health: f64::from(change.health),
-            max_health: f64::from(change.max_health),
-        },
-    );
+    // The game's rules hear a death anywhere; the change stays the object's.
+    HEALTH_CHANGED.publish(cx.events, entity, false, || {
+        vec![
+            DynValue::U64(entity),
+            DynValue::F64(f64::from(change.health)),
+            DynValue::F64(f64::from(change.max_health)),
+        ]
+    });
     if let Some(instigator) = change.died {
-        let died = Died { entity, instigator };
-        cx.events.publish(Channel::Entity(entity), died);
-        cx.events.publish(Channel::Global, died);
+        DIED.publish(cx.events, entity, true, || {
+            vec![DynValue::U64(entity), DynValue::U64(instigator)]
+        });
     }
 }
 
