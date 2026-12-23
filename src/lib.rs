@@ -26,6 +26,7 @@
 pub mod files;
 pub mod health;
 pub mod roles;
+pub mod score;
 
 pulsar_plugins::installed!("pulsar-plugin.toml", build);
 
@@ -41,6 +42,7 @@ pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
     });
     roles::build(p);
     health::build(p);
+    score::build(p);
     p.add(files::provider(p.origin()));
 }
 
