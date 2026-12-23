@@ -25,6 +25,7 @@
 
 pub mod files;
 pub mod health;
+pub mod interaction;
 pub mod roles;
 pub mod score;
 
@@ -43,6 +44,7 @@ pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
     roles::build(p);
     health::build(p);
     score::build(p);
+    interaction::build(p);
     p.add(files::provider(p.origin()));
 }
 

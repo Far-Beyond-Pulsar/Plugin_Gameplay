@@ -7,7 +7,7 @@ description = "The gameplay roles as scene defaults, and a default player charac
 enabled_by_default = true
 root = "gameplay_plugin"
 provides = [
-    { id = "pulsar.gameplay.classes", kind = "class", members = ["HealthComponent", "ScoreComponent"] },
+    { id = "pulsar.gameplay.classes", kind = "class", members = ["HealthComponent", "ScoreComponent", "InteractableComponent", "InteractorComponent"] },
 ]
 # The classes the default character is built from and the input that drives
 # it: by contract, so the plugin links none of their crates.
