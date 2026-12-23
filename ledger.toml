@@ -14,3 +14,36 @@ disposition = "non-render gameplay data (Pulsar-Native#2542): hit points; its li
 target_contract = "Phase 5; 04-state-notifications.md"
 test = "plugins/installed/tests/game_loop.rs"
 status = "unverified"
+
+[[class]]
+name = "ScoreComponent"
+category = "Gameplay"
+world_registered = true
+own_gpu_columns = false
+owner = "gameplay_plugin"
+disposition = "non-render gameplay data (Pulsar-Native#2542): points; its lifecycle publishes ScoreChanged. No GPU data"
+target_contract = "Phase 5; 04-state-notifications.md"
+test = "plugins/installed/tests/game_loop.rs"
+status = "unverified"
+
+[[class]]
+name = "InteractableComponent"
+category = "Gameplay"
+world_registered = true
+own_gpu_columns = false
+owner = "gameplay_plugin"
+disposition = "non-render gameplay data (Pulsar-Native#2542): what can be used: prompt, reach. No GPU data"
+target_contract = "Phase 5; 04-state-notifications.md"
+test = "plugins/installed/tests/gameplay_framework.rs"
+status = "unverified"
+
+[[class]]
+name = "InteractorComponent"
+category = "Gameplay"
+world_registered = true
+own_gpu_columns = false
+owner = "gameplay_plugin"
+disposition = "non-render gameplay data (Pulsar-Native#2542): who uses things; its lifecycle publishes InteractionFocusChanged and Interacted. No GPU data"
+target_contract = "Phase 5; 04-state-notifications.md"
+test = "plugins/installed/tests/gameplay_framework.rs"
+status = "unverified"
