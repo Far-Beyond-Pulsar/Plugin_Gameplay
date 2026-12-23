@@ -168,7 +168,7 @@ fn focus_of(
             Some((distance, object, target))
         })
         // Equal distances: the lower entity, so the answer does not flicker.
-        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)))
+        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.bits().cmp(&b.1.bits())))
         .map(|(_, object, target)| (object, target.prompt.clone()))
 }
 
