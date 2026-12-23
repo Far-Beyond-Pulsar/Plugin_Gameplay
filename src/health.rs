@@ -34,10 +34,22 @@ const DAMAGE_EVENT: &str = "Damage";
 #[serde(default)]
 pub struct HealthComponent {
     /// The most health the object can have.
-    #[property(min = 0.0, max = 1000000.0, step = 1.0, category = "Health", replicated)]
+    #[property(
+        min = 0.0,
+        max = 1000000.0,
+        step = 1.0,
+        category = "Health",
+        replicated
+    )]
     pub max_health: f32,
     /// What is left. 0 is dead: it takes no damage and no healing until revived.
-    #[property(min = 0.0, max = 1000000.0, step = 1.0, category = "Health", replicated)]
+    #[property(
+        min = 0.0,
+        max = 1000000.0,
+        step = 1.0,
+        category = "Health",
+        replicated
+    )]
     pub health: f32,
     /// Off: `Damage` does nothing (spawn protection, a shield). Healing still works.
     #[property(category = "Health")]

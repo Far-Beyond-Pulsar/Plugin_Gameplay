@@ -27,7 +27,8 @@ pub const FILES: &[engine_fs::EmbeddedFile] = engine_fs::embedded_files!("assets
 
 /// Where the class's graph is in a project: what a level's World Settings
 /// store for the role when this character is selected.
-pub const PLAYER_CHARACTER_GRAPH: &str = "plugins/Gameplay/classes/PlayerCharacter.class/graph_save.json";
+pub const PLAYER_CHARACTER_GRAPH: &str =
+    "plugins/Gameplay/classes/PlayerCharacter.class/graph_save.json";
 
 /// The mapping the character's Player Input component uses (IA_Move, IA_Look, IA_Jump,
 /// IA_Sprint and IA_Crouch, in the plugin's `input/` folder).
