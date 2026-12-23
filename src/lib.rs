@@ -23,6 +23,7 @@
 //!
 //! This crate is the plugin's root: [`build`] registers everything.
 
+pub mod events;
 pub mod files;
 pub mod health;
 pub mod interaction;

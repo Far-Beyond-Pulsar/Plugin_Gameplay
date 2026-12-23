@@ -15,10 +15,11 @@ use engine_backend::scene::hierarchy_transform::{world_matrix_of, world_transfor
 use engine_backend::scene::{attachments, ClassSpec, ComponentsBuilder};
 use engine_class_derive::{engine_class, world_component};
 use helio_component::components::CameraComponent;
-use pulsar_events::builtin::{Interacted, InteractionFocusChanged};
-use pulsar_events::gamma::Channel;
+use pulsar_events::gamma::DynValue;
 use pulsar_scenedb::{Entity, World};
 use pulsar_world_registry::pulsar_component_lifecycle::{ActorCx, ActorTable};
+
+use crate::events::{INTERACTED, INTERACTION_FOCUS_CHANGED};
 
 /// The class names scripts and level files use.
 pub const INTERACTABLE_CLASS_NAME: &str = "InteractableComponent";
@@ -240,21 +241,18 @@ fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, _delta_second
             .map_or((Entity::DANGLING.bits(), String::new()), |(t, p)| {
                 (t.bits(), p.clone())
             });
-        let changed = InteractionFocusChanged {
-            entity,
-            target,
-            prompt,
-        };
-        cx.events.publish(Channel::Entity(entity), changed.clone());
-        cx.events.publish(Channel::Global, changed);
+        INTERACTION_FOCUS_CHANGED.publish(cx.events, entity, true, || {
+            vec![
+                DynValue::U64(entity),
+                DynValue::U64(target),
+                DynValue::Str(prompt.clone()),
+            ]
+        });
     }
     if let (true, Some(target)) = (requested, now) {
-        let used = Interacted {
-            entity: target,
-            instigator: entity,
-        };
-        cx.events.publish(Channel::Entity(target), used);
-        cx.events.publish(Channel::Global, used);
+        INTERACTED.publish(cx.events, target, true, || {
+            vec![DynValue::U64(target), DynValue::U64(entity)]
+        });
     }
 }
 

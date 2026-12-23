@@ -12,10 +12,11 @@
 
 use engine_backend::scene::{ClassSpec, ComponentsBuilder};
 use engine_class_derive::{engine_class, world_component};
-use pulsar_events::builtin::ScoreChanged;
-use pulsar_events::gamma::Channel;
+use pulsar_events::gamma::DynValue;
 use pulsar_scenedb::{Entity, World};
 use pulsar_world_registry::pulsar_component_lifecycle::{ActorCx, ActorTable};
+
+use crate::events::SCORE_CHANGED;
 
 /// The class name scripts and level files use.
 pub const SCORE_CLASS_NAME: &str = "ScoreComponent";
@@ -114,13 +115,13 @@ fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, _delta_second
         return;
     };
     let entity = cx.entity.bits();
-    let changed = ScoreChanged {
-        entity,
-        score: i64::from(score),
-        delta,
-    };
-    cx.events.publish(Channel::Entity(entity), changed);
-    cx.events.publish(Channel::Global, changed);
+    SCORE_CHANGED.publish(cx.events, entity, true, || {
+        vec![
+            DynValue::U64(entity),
+            DynValue::I64(i64::from(score)),
+            DynValue::I64(delta),
+        ]
+    });
 }
 
 #[cfg(test)]
