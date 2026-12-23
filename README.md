@@ -17,6 +17,12 @@ register the gameplay roles as scene defaults.
   object and raises `HealthChanged` and `Died` events. The match rules around it
   (respawn, End Match, Restart Level) are engine script nodes
   (`.agents/GAMEPLAY_FRAMEWORK_PLAN.md` in Pulsar-Native).
+- **Score.** `ScoreComponent` holds points that other objects can read, and
+  raises `ScoreChanged` on every change.
+- **Interaction.** `InteractableComponent` (with its prompt) marks what can be
+  used; `InteractorComponent` reports what is in reach and in front
+  (`InteractionFocusChanged`) and, on `interact`, the object hears
+  `Interacted`.
 - **An input-action setup.** `input/` holds the actions `IA_Move`,
   `IA_Look`, `IA_Jump`, `IA_Sprint` and `IA_Crouch` and the mapping `IMC_Default`
   (WASD or the left stick, mouse or right stick, Space or the bottom face button,
