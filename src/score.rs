@@ -21,10 +21,9 @@ use pulsar_world_registry::pulsar_component_lifecycle::{ActorCx, ActorTable};
 pub const SCORE_CLASS_NAME: &str = "ScoreComponent";
 
 /// Points, reporting `ScoreChanged`.
-#[engine_class(category = "Gameplay", clone, debug, serialize, deserialize)]
+#[engine_class(category = "Gameplay", default, clone, debug, serialize, deserialize)]
 #[category("Score", category_color = "#F4A261")]
 #[serde(default)]
-#[derive(Default)]
 pub struct ScoreComponent {
     /// The points.
     #[property(min = -1000000000.0, max = 1000000000.0, step = 1.0, category = "Score")]
