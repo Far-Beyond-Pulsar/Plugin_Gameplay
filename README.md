@@ -16,13 +16,19 @@ register the gameplay roles as scene defaults.
 - **Health.** `HealthComponent` hears `Damage` (`game::apply_damage`) on its
   object and raises `HealthChanged` and `Died` events. The match rules around it
   (respawn, End Match, Restart Level) are engine script nodes
-  (`.agents/GAMEPLAY_FRAMEWORK_PLAN.md` in Pulsar-Native).
+  (`.agents/GAMEPLAY_FRAMEWORK_PLAN.md` in Pulsar-Native). `spawn_protection`
+  (seconds, 0 is off) keeps damage out for that long after play begins and
+  after `revive`; `protect` and `is_protected` are its script methods (new, not
+  yet verified by a build or run).
 - **Score.** `ScoreComponent` holds points that other objects can read, and
   raises `ScoreChanged` on every change.
 - **Interaction.** `InteractableComponent` (with its prompt) marks what can be
   used; `InteractorComponent` reports what is in reach and in front
   (`InteractionFocusChanged`) and, on `interact`, the object hears
-  `Interacted`.
+  `Interacted`. With `blocked_by_walls` on (off by default) a solid collider
+  between the two hides the object; this needs the physics plugin
+  (`pulsar.physics.api`, an optional dependency) and hides nothing without it
+  (new, not yet verified by a build or run).
 - **An input-action setup.** `input/` holds the actions `IA_Move`,
   `IA_Look`, `IA_Jump`, `IA_Sprint` and `IA_Crouch` and the mapping `IMC_Default`
   (WASD or the left stick, mouse or right stick, Space or the bottom face button,
@@ -39,6 +45,9 @@ every wire consistent; a test fails when the checked-in file is stale.
 The plugin requires the input and character `class` contracts and links neither
 crate.
 
-Not here yet: a player start (the pawn spawns at the origin), looking up and
+The level's World Settings has a Player Start field; without it the pawn spawns
+at the origin (the field is new, not yet verified by a run).
+
+Not here yet: looking up and
 down (it needs a camera rig), and a way to copy the class into a project
 with one click.

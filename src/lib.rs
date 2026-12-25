@@ -29,6 +29,7 @@ pub mod health;
 pub mod interaction;
 pub mod roles;
 pub mod score;
+mod sight;
 
 pulsar_plugins::installed!("pulsar-plugin.toml", build);
 

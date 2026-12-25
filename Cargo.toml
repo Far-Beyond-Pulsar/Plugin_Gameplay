@@ -43,6 +43,8 @@ engine_class_derive = { workspace = true }
 pulsar_reflection = { workspace = true }
 serde = { workspace = true }
 tracing = { workspace = true }
+# Whether a wall is between an interactor and its target (`sight`): contracts only.
+physics_api = { workspace = true }
 
 [lints]
 workspace = true
