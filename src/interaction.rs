@@ -7,9 +7,10 @@
 //! with the prompt for a HUD. A script calls `interact` (from its own input
 //! action), and the focused object hears `Interacted`.
 //!
-//! The search is geometry only: walls do not block it. It costs a look at
-//! every interactable per frame per interactor, and nothing in a level with no
-//! interactor.
+//! The search is geometry only, unless the interactor's `blocked_by_walls` is
+//! on (then a solid collider between the two hides the object, `sight`). It
+//! costs a look at every interactable per frame per interactor (and a ray per
+//! one in reach when walls block), and nothing in a level with no interactor.
 
 use engine_backend::scene::hierarchy_transform::{world_matrix_of, world_transform_of};
 use engine_backend::scene::{attachments, ClassSpec, ComponentsBuilder};
@@ -66,6 +67,10 @@ pub struct InteractorComponent {
     /// seen from above. 180 takes any direction.
     #[property(min = 0.0, max = 180.0, step = 1.0, category = "Interaction")]
     pub half_angle_deg: f32,
+    /// Solid colliders between hide an object (needs the physics plugin's
+    /// simulation; without one nothing is hidden).
+    #[property(category = "Interaction")]
+    pub blocked_by_walls: bool,
     /// `interact` was called since the last frame. Never saved.
     #[serde(skip)]
     pub requested: bool,
@@ -79,6 +84,7 @@ impl Default for InteractorComponent {
         Self {
             reach: 2.5,
             half_angle_deg: 60.0,
+            blocked_by_walls: false,
             requested: false,
             focused: None,
         }
@@ -147,11 +153,12 @@ fn forward_of(world: &World, owner: Entity, stance: DQuat) -> [f64; 2] {
 }
 
 /// The interactable `owner` is aimed at, with its prompt.
-fn focus_of(
+pub(crate) fn focus_of(
     world: &World,
     owner: Entity,
     reach: f32,
     half_angle_deg: f32,
+    blocked_by_walls: bool,
 ) -> Option<(Entity, String)> {
     let origin = world_transform_of(world, owner)?.position;
     let stance = Stance::of(world, owner).as_dquat();
@@ -174,7 +181,9 @@ fn focus_of(
                 half_angle_deg,
                 target.extra_reach,
             )?;
-            Some((distance, object, target))
+            let seen =
+                !blocked_by_walls || crate::sight::clear(world, (owner, origin), (object, at));
+            seen.then_some((distance, object, target))
         })
         // Equal distances: the lower entity, so the answer does not flicker.
         .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.bits().cmp(&b.1.bits())))
@@ -226,14 +235,21 @@ fn begin_play(world: &mut World, _cx: &mut ActorCx<'_>, instance: Entity) {
 }
 
 fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, _delta_seconds: f32) {
-    let Some((reach, half_angle, requested, before)) = world
-        .get::<InteractorComponent>(instance)
-        .map(|i| (i.reach, i.half_angle_deg, i.requested, i.focused))
+    let Some((reach, half_angle, walls, requested, before)) =
+        world.get::<InteractorComponent>(instance).map(|i| {
+            (
+                i.reach,
+                i.half_angle_deg,
+                i.blocked_by_walls,
+                i.requested,
+                i.focused,
+            )
+        })
     else {
         return;
     };
     let owner = cx.entity;
-    let focus = focus_of(world, owner, reach, half_angle);
+    let focus = focus_of(world, owner, reach, half_angle, walls);
     let now = focus.as_ref().map(|(target, _)| target.bits());
     // A write marks the component changed for everything that watches.
     if requested || now != before {
