@@ -11,6 +11,10 @@
 //! from a `Damage` event, and says `HealthChanged` and `Died` when the server's
 //! values reach it.
 //!
+//! Spawn protection (`spawn_protection`, seconds, off by default) makes damage
+//! do nothing for a while after the object begins play, as a respawned
+//! character does, and after `revive`. `protect` starts it from a script.
+//!
 //! An object without the component subscribes to nothing and costs nothing. An
 //! instance's frame is a comparison; it writes only when something changed.
 
@@ -54,6 +58,13 @@ pub struct HealthComponent {
     /// Off: `Damage` does nothing (spawn protection, a shield). Healing still works.
     #[property(category = "Health")]
     pub can_be_damaged: bool,
+    /// Seconds after play begins, and after `revive`, in which damage does
+    /// nothing (a respawned character's grace period). 0 is off.
+    #[property(min = 0.0, max = 600.0, step = 0.5, category = "Health")]
+    pub spawn_protection: f32,
+    /// What is left of a protection running now. Never saved.
+    #[serde(skip)]
+    pub protected_for: f32,
     /// Health and maximum as last reported; `None` before play. Never saved.
     #[serde(skip)]
     pub reported: Option<(f32, f32)>,
@@ -68,6 +79,8 @@ impl Default for HealthComponent {
             max_health: 100.0,
             health: 100.0,
             can_be_damaged: true,
+            spawn_protection: 0.0,
+            protected_for: 0.0,
             reported: None,
             last_instigator: 0,
         }
@@ -86,7 +99,8 @@ pub struct HealthChange {
 impl HealthComponent {
     /// Take `amount` (negative heals) from `instigator`. The dead take nothing.
     pub fn take(&mut self, amount: f64, instigator: u64) {
-        if !amount.is_finite() || self.health <= 0.0 || (amount > 0.0 && !self.can_be_damaged) {
+        let shielded = !self.can_be_damaged || self.protected_for > 0.0;
+        if !amount.is_finite() || self.health <= 0.0 || (amount > 0.0 && shielded) {
             return;
         }
         let most = f64::from(self.max_health.max(0.0));
@@ -94,6 +108,19 @@ impl HealthComponent {
         if amount > 0.0 {
             self.last_instigator = instigator;
         }
+    }
+
+    /// Damage does nothing for `seconds` from now; a longer protection already
+    /// running is kept.
+    pub fn shield(&mut self, seconds: f32) {
+        if seconds.is_finite() {
+            self.protected_for = self.protected_for.max(seconds);
+        }
+    }
+
+    /// `delta_seconds` of protection passed.
+    pub fn advance(&mut self, delta_seconds: f32) {
+        self.protected_for = (self.protected_for - delta_seconds.max(0.0)).max(0.0);
     }
 
     /// What changed since the last call, if anything did.
@@ -131,10 +158,23 @@ impl HealthComponent {
         self.take(-f64::from(amount.max(0.0)), 0);
     }
 
-    /// Full health again, also when dead.
+    /// Full health again, also when dead, with the spawn protection.
     #[reflect_method(category = "Health")]
     fn revive(&mut self) {
         self.health = self.max_health.max(0.0);
+        self.shield(self.spawn_protection);
+    }
+
+    /// Take no damage for `seconds`.
+    #[reflect_method(category = "Health")]
+    fn protect(&mut self, seconds: f32) {
+        self.shield(seconds);
+    }
+
+    /// Whether damage does nothing right now.
+    #[reflect_method(category = "Health")]
+    fn is_protected(&self) -> bool {
+        !self.can_be_damaged || self.protected_for > 0.0
     }
 
     /// Whether there is any health left.
@@ -179,6 +219,9 @@ fn begin_play(world: &mut World, _cx: &mut ActorCx<'_>, instance: Entity) {
     if let Some(mut health) = world.get_mut::<HealthComponent>(instance) {
         health.reported = Some((health.health, health.max_health));
         health.last_instigator = 0;
+        health.protected_for = 0.0;
+        let grace = health.spawn_protection;
+        health.shield(grace);
     }
 }
 
@@ -205,7 +248,16 @@ fn on_event(
     }
 }
 
-fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, _delta_seconds: f32) {
+fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, delta_seconds: f32) {
+    // Written only while a protection runs.
+    let protected = world
+        .get::<HealthComponent>(instance)
+        .is_some_and(|h| h.protected_for > 0.0);
+    if protected {
+        if let Some(mut health) = world.get_mut::<HealthComponent>(instance) {
+            health.advance(delta_seconds);
+        }
+    }
     // Read first: a write marks the component changed for everything that watches.
     let unchanged = world
         .get::<HealthComponent>(instance)
@@ -270,6 +322,38 @@ mod tests {
         health.revive();
         let change = health.take_change().expect("revived");
         assert_eq!((change.health, change.died), (100.0, None));
+    }
+
+    #[test]
+    fn a_protected_object_takes_damage_only_once_the_time_has_passed() {
+        let mut health = playing();
+        health.spawn_protection = 2.0;
+        health.damage(100.0);
+        health.take_change();
+        health.revive();
+        assert!(health.is_protected());
+        health.take_change();
+        health.damage(30.0);
+        assert_eq!(health.take_change(), None);
+        health.advance(1.5);
+        health.damage(30.0);
+        assert_eq!(health.take_change(), None);
+        health.advance(1.0);
+        assert!(!health.is_protected());
+        health.damage(30.0);
+        assert_eq!(health.take_change().expect("hurt").health, 70.0);
+    }
+
+    #[test]
+    fn a_shorter_protection_does_not_cut_a_longer_one() {
+        let mut health = playing();
+        health.protect(5.0);
+        health.protect(1.0);
+        health.protect(f32::NAN);
+        health.advance(4.0);
+        assert!(health.is_protected());
+        health.advance(4.0);
+        assert!(!health.is_protected());
     }
 
     #[test]
