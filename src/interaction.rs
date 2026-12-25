@@ -14,10 +14,12 @@
 use engine_backend::scene::hierarchy_transform::{world_matrix_of, world_transform_of};
 use engine_backend::scene::{attachments, ClassSpec, ComponentsBuilder};
 use engine_class_derive::{engine_class, world_component};
+use glam::{DQuat, DVec3};
 use helio_component::components::CameraComponent;
 use pulsar_events::gamma::DynValue;
 use pulsar_scenedb::{Entity, World};
 use pulsar_world_registry::pulsar_component_lifecycle::{ActorCx, ActorTable};
+use pulsar_world_registry::pulsar_scene_model::motion::Stance;
 
 use crate::events::{INTERACTED, INTERACTION_FOCUS_CHANGED};
 
@@ -102,7 +104,7 @@ impl InteractorComponent {
 }
 
 /// How far away (less the object's extra reach) a thing at `offset` from the
-/// interactor is, when the interactor facing `forward` (x, z) can use it.
+/// interactor (seen as if it stood level) is, when the interactor facing `forward` (x, z) can use it.
 fn reachable(
     offset: [f64; 3],
     forward: [f64; 2],
@@ -126,9 +128,10 @@ fn reachable(
     Some(distance)
 }
 
-/// Where `owner` faces, seen from above: its camera's yaw when the camera
-/// follows the control rotation, else its own -Z.
-fn forward_of(world: &World, owner: Entity) -> [f64; 2] {
+/// Where `owner`, which stands as `stance` says, faces, seen from above it:
+/// its camera's yaw when the camera follows the control rotation, else its own
+/// -Z.
+fn forward_of(world: &World, owner: Entity, stance: DQuat) -> [f64; 2] {
     let looking = attachments::instances(world, owner)
         .into_iter()
         .filter_map(|component| world.get::<CameraComponent>(component))
@@ -137,7 +140,10 @@ fn forward_of(world: &World, owner: Entity) -> [f64; 2] {
         let (sin, cos) = f64::from(camera.control_yaw_deg).to_radians().sin_cos();
         return [-sin, -cos];
     }
-    world_matrix_of(world, owner).map_or([0.0, -1.0], |m| [-m.z_axis.x, -m.z_axis.z])
+    world_matrix_of(world, owner).map_or([0.0, -1.0], |m| {
+        let back = stance.inverse() * m.z_axis.truncate();
+        [-back.x, -back.z]
+    })
 }
 
 /// The interactable `owner` is aimed at, with its prompt.
@@ -148,7 +154,8 @@ fn focus_of(
     half_angle_deg: f32,
 ) -> Option<(Entity, String)> {
     let origin = world_transform_of(world, owner)?.position;
-    let forward = forward_of(world, owner);
+    let stance = Stance::of(world, owner).as_dquat();
+    let forward = forward_of(world, owner, stance);
     world
         .query::<&InteractableComponent>()
         .filter(|(_, target)| target.enabled)
@@ -158,7 +165,8 @@ fn focus_of(
                 return None;
             }
             let at = world_transform_of(world, object)?.position;
-            let offset = [at[0] - origin[0], at[1] - origin[1], at[2] - origin[2]];
+            let offset = DVec3::from(at) - DVec3::from(origin);
+            let offset = (stance.inverse() * offset).to_array();
             let distance = reachable(
                 offset,
                 forward,
