@@ -31,6 +31,12 @@
       "class_name": "InteractorComponent",
       "enabled": true,
       "data": { "prompt_widget": "plugins/Gameplay/widgets/InteractPrompt.widget" }
+    },
+    {
+      "slot_id": "5b8e1d40-9a72-4c6f-b3e5-2f0d7a91c864",
+      "class_name": "WidgetComponent",
+      "enabled": true,
+      "data": { "enabled": true, "touch_only": true, "z_order": 100, "widget_asset": "plugins/Gameplay/ui/TouchControls.widget" }
     }
   ]
 }
