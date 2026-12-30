@@ -1439,6 +1439,172 @@
             "connected_to": []
           }
         ]
+      },
+      "in": {
+        "id": "in",
+        "node_type": "event::family::input.action:6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b06",
+        "position": {
+          "x": 0.0,
+          "y": 5560.0
+        },
+        "properties": {
+          "action": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b06",
+          "phases": "started,ongoing,triggered,completed,canceled",
+          "events": "Started=input::IA_Interact.started,Ongoing=input::IA_Interact.ongoing,Triggered=input::IA_Interact.triggered,Completed=input::IA_Interact.completed,Canceled=input::IA_Interact.canceled",
+          "lowering": "Pressed=bool:value;Elapsed=f64:elapsed;TriggeredFor=f64:triggered_for;Entity=entity:entity",
+          "family": "input.action",
+          "title": "On IA_Interact",
+          "component_type": "PlayerInputComponent",
+          "scope": "self"
+        },
+        "inputs": [
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "PlayerInputComponent",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ],
+        "outputs": [
+          {
+            "id": "Started",
+            "name": "Started",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          },
+          {
+            "id": "Ongoing",
+            "name": "Ongoing",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          },
+          {
+            "id": "Triggered",
+            "name": "Triggered",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": [
+              "c26"
+            ]
+          },
+          {
+            "id": "Completed",
+            "name": "Completed",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          },
+          {
+            "id": "Canceled",
+            "name": "Canceled",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          },
+          {
+            "id": "Pressed",
+            "name": "Pressed",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "bool",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "Elapsed",
+            "name": "Elapsed",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "TriggeredFor",
+            "name": "TriggeredFor",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "f64",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          },
+          {
+            "id": "Entity",
+            "name": "Entity",
+            "pin_type": "Output",
+            "data_type": {
+              "Data": {
+                "base_type": "Entity",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ]
+      },
+      "in_do": {
+        "id": "in_do",
+        "node_type": "comp_call::InteractorComponent::interact",
+        "position": {
+          "x": 640.0,
+          "y": 5560.0
+        },
+        "properties": {},
+        "inputs": [
+          {
+            "id": "exec",
+            "name": "exec",
+            "pin_type": "Input",
+            "data_type": "Execution",
+            "connected_to": [
+              "c26"
+            ]
+          },
+          {
+            "id": "component_ref",
+            "name": "component_ref",
+            "pin_type": "Input",
+            "data_type": {
+              "Data": {
+                "base_type": "InteractorComponent",
+                "wrappers": [],
+                "is_wildcard": false
+              }
+            },
+            "connected_to": []
+          }
+        ],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "name": "exec_out",
+            "pin_type": "Output",
+            "data_type": "Execution",
+            "connected_to": []
+          }
+        ]
       }
     },
     "connections": [
@@ -1641,6 +1807,14 @@
         "target_node": "cr_up",
         "target_pin": "exec",
         "connection_type": "Execution"
+      },
+      {
+        "id": "c26",
+        "source_node": "in",
+        "source_pin": "Triggered",
+        "target_node": "in_do",
+        "target_pin": "exec",
+        "connection_type": "Execution"
       }
     ],
     "metadata": {
@@ -1653,7 +1827,7 @@
     "comments": [
       {
         "id": "title",
-        "text": "DEFAULT PLAYER CHARACTER\nShipped with the Gameplay plugin (read-only: copy the .class folder into your project to edit it).\nThe Player Input component below uses the IMC_Default mapping, whose actions IA_Move, IA_Look, IA_Jump, IA_Sprint\nand IA_Crouch raise the events these sections handle, on this object only. Every action node offers all of its phases as exec\noutputs; only the ones wired here are listened to. The sections run top to bottom: the trait, Move, Jump, Sprint, Look,\nCrouch.",
+        "text": "DEFAULT PLAYER CHARACTER\nShipped with the Gameplay plugin (read-only: copy the .class folder into your project to edit it).\nThe Player Input component below uses the IMC_Default mapping, whose actions IA_Move, IA_Look, IA_Jump, IA_Sprint,\nIA_Crouch and IA_Interact raise the events these sections handle, on this object only. Every action node offers all of its phases as exec\noutputs; only the ones wired here are listened to. The sections run top to bottom: the trait, Move, Jump, Sprint, Look,\nCrouch, Interact.",
         "position": [
           -40.0,
           -330.0
@@ -1808,6 +1982,28 @@
           "cr",
           "cr_down",
           "cr_up"
+        ]
+      },
+      {
+        "id": "sec_interact",
+        "text": "7. INTERACT  (IA_Interact: pressed once)\nUses what the Interactor component is aimed at: that object hears On Interacted. Nothing happens when nothing is in\nreach. The component finds the object and shows its prompt; what using it does is up to the object.",
+        "position": [
+          -40.0,
+          5380.0
+        ],
+        "size": [
+          1380.0,
+          460.0
+        ],
+        "color": [
+          0.85,
+          0.5,
+          0.25,
+          0.22
+        ],
+        "contained_node_ids": [
+          "in",
+          "in_do"
         ]
       }
     ],

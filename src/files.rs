@@ -1,6 +1,6 @@
 //! The plugin's folder, `plugins/Gameplay/`: the default player character as a
-//! `.class` folder and the input assets it uses (`input/`: the IA_ actions and the
-//! IMC_Default mapping), served read-only from the files embedded here.
+//! `.class` folder, the input assets it uses (`input/`: the IA_ actions and the
+//! IMC_Default mapping) and its interaction prompt (`widgets/`), served read-only from the files embedded here.
 //!
 //! A level selects it in World Settings > Player Character like any other
 //! implementer of the role's trait; the roles system spawns it. Nothing is
@@ -22,7 +22,9 @@ pub const FILES: &[engine_fs::EmbeddedFile] = engine_fs::embedded_files!("assets
     "input/actions/IA_Jump.inputaction",
     "input/actions/IA_Sprint.inputaction",
     "input/actions/IA_Crouch.inputaction",
+    "input/actions/IA_Interact.inputaction",
     "input/mappings/IMC_Default.inputmap",
+    "widgets/InteractPrompt.widget",
 );
 
 /// Where the class's graph is in a project: what a level's World Settings
@@ -31,8 +33,11 @@ pub const PLAYER_CHARACTER_GRAPH: &str =
     "plugins/Gameplay/classes/PlayerCharacter.class/graph_save.json";
 
 /// The mapping the character's Player Input component uses (IA_Move, IA_Look, IA_Jump,
-/// IA_Sprint and IA_Crouch, in the plugin's `input/` folder).
+/// IA_Sprint, IA_Crouch and IA_Interact, in the plugin's `input/` folder).
 pub const DEFAULT_MAPPING: &str = "plugins/Gameplay/input/mappings/IMC_Default.inputmap";
+
+/// The widget the character shows while something can be used.
+pub const INTERACT_PROMPT: &str = "plugins/Gameplay/widgets/InteractPrompt.widget";
 
 fn open(folder: PluginFolder) -> Arc<dyn FolderSource> {
     Arc::new(MemoryFolder::with_files(folder, FILES))
