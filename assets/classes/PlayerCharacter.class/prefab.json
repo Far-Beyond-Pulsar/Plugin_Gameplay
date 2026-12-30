@@ -25,6 +25,12 @@
       "class_name": "CameraComponent",
       "enabled": true,
       "data": { "eye_offset": [0.0, 0.7, 0.0], "arm_length": 0.0, "pitch_min_deg": -80.0, "pitch_max_deg": 80.0, "use_pawn_control_rotation": true }
+    },
+    {
+      "slot_id": "5b8e1d40-9a72-4c6f-b3e5-2f0d7a91c864",
+      "class_name": "WidgetComponent",
+      "enabled": true,
+      "data": { "enabled": true, "touch_only": true, "z_order": 100, "widget_asset": "plugins/Gameplay/ui/TouchControls.widget" }
     }
   ]
 }

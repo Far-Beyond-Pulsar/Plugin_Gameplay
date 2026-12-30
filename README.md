@@ -29,10 +29,16 @@ register the gameplay roles as scene defaults.
   between the two hides the object; this needs the physics plugin
   (`pulsar.physics.api`, an optional dependency) and hides nothing without it
   (new, not yet verified by a build or run).
+- **On-screen controls.** `ui/TouchControls.widget` is a move stick with Jump,
+  Crouch and Sprint buttons; looking is a drag anywhere else. The character shows
+  it on Android and iOS only (`touch_only` on its Widget component). To try it
+  with a mouse on a desktop, clear `touch_only` in a copy of the class (new, not
+  yet verified by a build or run).
 - **An input-action setup.** `input/` holds the actions `IA_Move`,
   `IA_Look`, `IA_Jump`, `IA_Sprint` and `IA_Crouch` and the mapping `IMC_Default`
   (WASD or the left stick, mouse or right stick, Space or the bottom face button,
-  Shift or the left stick click, C or the right face button). The character's Player Input component uses that
+  Shift or the left stick click, C or the right face button, and the on-screen
+  stick and buttons of a touch screen). The character's Player Input component uses that
   mapping, and the character's own Blueprint handles the actions in six
   commented sections: the trait, Move, Jump, Sprint, Look and Crouch. It drives its
   `CharacterComponent` (`set_move`, `request_jump`, `sprint`, `crouch`) and turns its

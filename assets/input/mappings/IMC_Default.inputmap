@@ -1,6 +1,6 @@
 {
   "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6c01",
-  "description": "The default player character's controls: WASD or the left stick to walk, the mouse or the right stick to turn, Space or the bottom face button to jump, Shift or the left stick click to sprint, C or the right face button to crouch. Priority 0, the base layer.",
+  "description": "The default player character's controls: WASD or the left stick to walk, the mouse or the right stick to turn, Space or the bottom face button to jump, Shift or the left stick click to sprint, C or the right face button to crouch. On a touch screen the on-screen stick and buttons do the same. Priority 0, the base layer.",
   "priority": 0,
   "categories": [
     {
@@ -108,6 +108,42 @@
           "triggers": [],
           "modifiers": [],
           "note": "Crouch on a pad."
+        },
+        {
+          "id": 14,
+          "key": "Touch.LeftStick",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b01", "hint": "plugins/Gameplay/input/actions/IA_Move.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [{ "type": "dead_zone", "lower": 0.2, "upper": 1.0, "radial": true }],
+          "note": "The on-screen move stick."
+        },
+        {
+          "id": 15,
+          "key": "Touch.ButtonA",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b03", "hint": "plugins/Gameplay/input/actions/IA_Jump.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [],
+          "note": "Jump on screen."
+        },
+        {
+          "id": 16,
+          "key": "Touch.ButtonB",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b05", "hint": "plugins/Gameplay/input/actions/IA_Crouch.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [],
+          "note": "Crouch on screen, while held."
+        },
+        {
+          "id": 17,
+          "key": "Touch.ButtonX",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b04", "hint": "plugins/Gameplay/input/actions/IA_Sprint.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [],
+          "note": "Sprint on screen, while held."
         }
       ]
     },
@@ -135,6 +171,18 @@
             { "type": "scale", "x": 2.5, "y": 2.5, "z": 1.0 }
           ],
           "note": ""
+        },
+        {
+          "id": 18,
+          "key": "Touch.RightStick",
+          "action": { "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6b02", "hint": "plugins/Gameplay/input/actions/IA_Look.inputaction" },
+          "enabled": true,
+          "triggers": [],
+          "modifiers": [
+            { "type": "dead_zone", "lower": 0.2, "upper": 1.0, "radial": true },
+            { "type": "scale", "x": 2.5, "y": 2.5, "z": 1.0 }
+          ],
+          "note": "A second stick, for a layout that adds one."
         }
       ]
     }

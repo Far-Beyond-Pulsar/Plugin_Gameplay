@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "6f1d2c3a-0a11-4b7e-9c10-00000000b001",
+  "design_size": [1920, 1080],
+  "description": "The default character's on-screen controls: a move stick at the bottom left, and Jump, Crouch and Sprint at the bottom right. Looking is a drag anywhere else.",
+  "next_node_id": 10,
+  "root": {
+    "id": 1,
+    "name": "Root",
+    "kind": "canvas",
+    "children": [
+      {
+        "id": 2,
+        "name": "MoveStick",
+        "kind": "border",
+        "props": { "touch_key": "Touch.LeftStick", "background": "#00000055", "border_color": "#ffffff66", "border_width": 3, "corner_radius": [160, 160, 160, 160] },
+        "slot": { "anchor_min": [0, 1], "anchor_max": [0, 1], "offsets": [90, -90, 320, 320], "alignment": [0, 1] }
+      },
+      {
+        "id": 3,
+        "name": "Jump",
+        "kind": "button",
+        "props": { "touch_key": "Touch.ButtonA", "normal_color": "#00000066", "hover_color": "#00000066", "pressed_color": "#ffffff55", "corner_radius": [95, 95, 95, 95] },
+        "slot": { "anchor_min": [1, 1], "anchor_max": [1, 1], "offsets": [-90, -90, 190, 190], "alignment": [1, 1] },
+        "children": [
+          { "id": 4, "name": "JumpLabel", "kind": "text", "props": { "text": "Jump", "font_size": 26, "weight": "bold" } }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Crouch",
+        "kind": "button",
+        "props": { "touch_key": "Touch.ButtonB", "normal_color": "#00000066", "hover_color": "#00000066", "pressed_color": "#ffffff55", "corner_radius": [80, 80, 80, 80] },
+        "slot": { "anchor_min": [1, 1], "anchor_max": [1, 1], "offsets": [-310, -60, 160, 160], "alignment": [1, 1] },
+        "children": [
+          { "id": 6, "name": "CrouchLabel", "kind": "text", "props": { "text": "Crouch", "font_size": 26, "weight": "bold" } }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Sprint",
+        "kind": "button",
+        "props": { "touch_key": "Touch.ButtonX", "normal_color": "#00000066", "hover_color": "#00000066", "pressed_color": "#ffffff55", "corner_radius": [80, 80, 80, 80] },
+        "slot": { "anchor_min": [1, 1], "anchor_max": [1, 1], "offsets": [-110, -310, 160, 160], "alignment": [1, 1] },
+        "children": [
+          { "id": 8, "name": "SprintLabel", "kind": "text", "props": { "text": "Sprint", "font_size": 26, "weight": "bold" } }
+        ]
+      }
+    ]
+  }
+}
