@@ -11,10 +11,12 @@
 //! The character moves itself: its Blueprint hears the input plugin's actions
 //! (IA_Move, IA_Look, IA_Jump, IA_Sprint, IA_Crouch, IA_Interact from the shipped IMC_Default mapping) on its
 //! own Player Input component and drives its `CharacterComponent` and transform.
+//! On a touch screen its Widget component shows the stick and buttons that
+//! drive the same actions.
 //!
 //! The plugin links no other plugin's crate: it
-//! requires the input and character `class` contracts (`pulsar-plugin.toml`)
-//! and reaches their classes by name. The role ids, trait ids and the
+//! requires the input and character `class` contracts (`pulsar-plugin.toml`),
+//! and the UI one if it is there, and reaches their classes by name. The role ids, trait ids and the
 //! possession that routes the mapping to the pawn are the engine's
 //! (`pulsar_traits::builtin`, `pulsar_game`, the input plugin's session hook).
 //!

@@ -1,6 +1,7 @@
 //! The plugin's folder, `plugins/Gameplay/`: the default player character as a
 //! `.class` folder, the input assets it uses (`input/`: the IA_ actions and the
-//! IMC_Default mapping) and its interaction prompt (`widgets/`), served read-only from the files embedded here.
+//! IMC_Default mapping), its interaction prompt (`widgets/`) and its on-screen
+//! controls for touch screens (`ui/`), served read-only from the files embedded here.
 //!
 //! A level selects it in World Settings > Player Character like any other
 //! implementer of the role's trait; the roles system spawns it. Nothing is
@@ -25,6 +26,7 @@ pub const FILES: &[engine_fs::EmbeddedFile] = engine_fs::embedded_files!("assets
     "input/actions/IA_Interact.inputaction",
     "input/mappings/IMC_Default.inputmap",
     "widgets/InteractPrompt.widget",
+    "ui/TouchControls.widget",
 );
 
 /// Where the class's graph is in a project: what a level's World Settings
