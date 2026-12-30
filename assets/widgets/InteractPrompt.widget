@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "6c0d3e4a-1b52-4a8f-9d21-0e7f5a3c6d01",
+  "design_size": [1920, 1080],
+  "description": "What the default player character shows while something can be used: the key and what it does. The interactor writes Prompt. Copy it into your project to change how it looks, and choose the copy in the InteractorComponent's Prompt Widget.",
+  "parameters": [
+    {
+      "id": 1,
+      "name": "Prompt",
+      "type": "text",
+      "default": "Use",
+      "description": "What the focused object says (its InteractableComponent's Prompt).",
+      "targets": [{ "node": 7, "prop": "text" }]
+    },
+    {
+      "id": 2,
+      "name": "Key",
+      "type": "text",
+      "default": "E",
+      "description": "The key shown beside it. Change it when the project maps IA_Interact to another key.",
+      "targets": [{ "node": 5, "prop": "text" }]
+    }
+  ],
+  "next_node_id": 8,
+  "next_param_id": 3,
+  "root": {
+    "id": 1,
+    "name": "Root",
+    "kind": "canvas",
+    "children": [
+      {
+        "id": 2,
+        "name": "Panel",
+        "kind": "border",
+        "comment": "Centred, a little below the middle of the screen; auto_size lets it follow the text.",
+        "props": { "background": "#1b1f2acc", "corner_radius": [10, 10, 10, 10] },
+        "slot": { "anchor_min": [0.5, 0.68], "anchor_max": [0.5, 0.68], "offsets": [0, 0, 200, 48], "alignment": [0.5, 0.5], "auto_size": true },
+        "children": [
+          {
+            "id": 3,
+            "name": "Row",
+            "kind": "horizontal_box",
+            "slot": { "padding": [10, 8, 16, 8] },
+            "children": [
+              {
+                "id": 4,
+                "name": "KeyCap",
+                "kind": "border",
+                "props": { "background": "#f2f4f8", "corner_radius": [6, 6, 6, 6] },
+                "slot": { "padding": [0, 0, 12, 0], "v_align": "center" },
+                "children": [
+                  { "id": 5, "name": "KeyText", "kind": "text", "props": { "text": "E", "font_size": 20, "weight": "bold", "color": "#1b1f2a" }, "slot": { "padding": [10, 3, 10, 3] } }
+                ]
+              },
+              { "id": 7, "name": "PromptText", "kind": "text", "props": { "text": "Use", "font_size": 22, "color": "#f2f4f8" }, "slot": { "v_align": "center" } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -25,6 +25,12 @@
       "class_name": "CameraComponent",
       "enabled": true,
       "data": { "eye_offset": [0.0, 0.7, 0.0], "arm_length": 0.0, "pitch_min_deg": -80.0, "pitch_max_deg": 80.0, "use_pawn_control_rotation": true }
+    },
+    {
+      "slot_id": "5b3f8a16-2c94-4e7d-a058-9d41c7e6b230",
+      "class_name": "InteractorComponent",
+      "enabled": true,
+      "data": { "prompt_widget": "plugins/Gameplay/widgets/InteractPrompt.widget" }
     }
   ]
 }

@@ -5,7 +5,8 @@
 //! one within reach and in front of it (of its camera, when the camera follows
 //! the control rotation). `InteractionFocusChanged` says when that changes,
 //! with the prompt for a HUD. A script calls `interact` (from its own input
-//! action), and the focused object hears `Interacted`.
+//! action), and the focused object hears `Interacted`. With `prompt_widget`
+//! set, the interactor shows that widget with the prompt itself (`prompt`).
 //!
 //! The search is geometry only, unless the interactor's `blocked_by_walls` is
 //! on (then a solid collider between the two hides the object, `sight`). It
@@ -23,6 +24,7 @@ use pulsar_world_registry::pulsar_component_lifecycle::{ActorCx, ActorTable};
 use pulsar_world_registry::pulsar_scene_model::motion::Stance;
 
 use crate::events::{INTERACTED, INTERACTION_FOCUS_CHANGED};
+use crate::prompt::{self, PromptWidgetPath};
 
 /// The class names scripts and level files use.
 pub const INTERACTABLE_CLASS_NAME: &str = "InteractableComponent";
@@ -71,6 +73,11 @@ pub struct InteractorComponent {
     /// simulation; without one nothing is hidden).
     #[property(category = "Interaction")]
     pub blocked_by_walls: bool,
+    /// The widget shown on screen while something is focused, with the
+    /// object's prompt in its text parameter `Prompt`; empty shows none.
+    /// `InteractPrompt.widget` in the Gameplay plugin's folder is one.
+    #[property(category = "Interaction")]
+    pub prompt_widget: PromptWidgetPath,
     /// `interact` was called since the last frame. Never saved.
     #[serde(skip)]
     pub requested: bool,
@@ -85,6 +92,7 @@ impl Default for InteractorComponent {
             reach: 2.5,
             half_angle_deg: 60.0,
             blocked_by_walls: false,
+            prompt_widget: PromptWidgetPath::default(),
             requested: false,
             focused: None,
         }
@@ -227,7 +235,9 @@ fn is_instance(world: &World, entity: Entity) -> bool {
     world.get::<InteractorComponent>(entity).is_some()
 }
 
-fn begin_play(world: &mut World, _cx: &mut ActorCx<'_>, instance: Entity) {
+fn begin_play(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity) {
+    // A saved game can hold the prompt that was on screen.
+    prompt::remove(world, cx.entity, instance);
     if let Some(mut interactor) = world.get_mut::<InteractorComponent>(instance) {
         interactor.requested = false;
         interactor.focused = None;
@@ -272,6 +282,12 @@ fn tick(world: &mut World, cx: &mut ActorCx<'_>, instance: Entity, _delta_second
                 DynValue::Str(prompt.clone()),
             ]
         });
+        let widget = world
+            .get::<InteractorComponent>(instance)
+            .map(|i| i.prompt_widget.to_string())
+            .unwrap_or_default();
+        let prompt = now.map(|_| prompt.as_str());
+        prompt::show(world, owner, instance, &widget, prompt);
     }
     if let (true, Some(target)) = (requested, now) {
         INTERACTED.publish(cx.events, target, true, || {
