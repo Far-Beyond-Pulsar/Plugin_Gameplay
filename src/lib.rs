@@ -9,7 +9,7 @@
 //! selects no character (the free camera is the only fallback).
 //!
 //! The character moves itself: its Blueprint hears the input plugin's actions
-//! (IA_Move, IA_Look, IA_Jump, IA_Sprint, IA_Crouch from the shipped IMC_Default mapping) on its
+//! (IA_Move, IA_Look, IA_Jump, IA_Sprint, IA_Crouch, IA_Interact from the shipped IMC_Default mapping) on its
 //! own Player Input component and drives its `CharacterComponent` and transform.
 //! On a touch screen its Widget component shows the stick and buttons that
 //! drive the same actions.
@@ -29,6 +29,7 @@ pub mod events;
 pub mod files;
 pub mod health;
 pub mod interaction;
+pub mod prompt;
 pub mod roles;
 pub mod score;
 mod sight;

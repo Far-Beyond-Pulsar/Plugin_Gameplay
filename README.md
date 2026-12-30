@@ -30,21 +30,28 @@ register the gameplay roles as scene defaults.
   (`pulsar.physics.api`, an optional dependency) and hides nothing without it
   (new, not yet verified by a build or run).
 - **On-screen controls.** `ui/TouchControls.widget` is a move stick with Jump,
-  Crouch and Sprint buttons; looking is a drag anywhere else. The character shows
+  Crouch, Sprint and Use buttons; looking is a drag anywhere else. The character shows
   it on Android and iOS only (`touch_only` on its Widget component). To try it
   with a mouse on a desktop, clear `touch_only` in a copy of the class (new, not
   yet verified by a build or run).
+- **Interaction prompt.** The interactor's `prompt_widget` is shown on screen
+  while something is focused, with the object's prompt in its text parameter
+  `Prompt`. The default character shows `widgets/InteractPrompt.widget` (the
+  key and the prompt). The widget is reached by class name
+  (`pulsar.ui.classes`, optional): without the UI plugin nothing is shown and
+  the events are raised all the same. The key it names is text (`Key`), so it
+  does not follow the mapping or a gamepad.
 - **An input-action setup.** `input/` holds the actions `IA_Move`,
-  `IA_Look`, `IA_Jump`, `IA_Sprint` and `IA_Crouch` and the mapping `IMC_Default`
+  `IA_Look`, `IA_Jump`, `IA_Sprint`, `IA_Crouch` and `IA_Interact` and the mapping `IMC_Default`
   (WASD or the left stick, mouse or right stick, Space or the bottom face button,
-  Shift or the left stick click, C or the right face button, and the on-screen
+  Shift or the left stick click, C or the right face button, E or the left face button, and the on-screen
   stick and buttons of a touch screen). The character's Player Input component uses that
-  mapping, and the character's own Blueprint handles the actions in six
-  commented sections: the trait, Move, Jump, Sprint, Look and Crouch. It drives its
+  mapping, and the character's own Blueprint handles the actions in seven
+  commented sections: the trait, Move, Jump, Sprint, Look, Crouch and Interact. It drives its
   `CharacterComponent` (`set_move`, `request_jump`, `sprint`, `crouch`) and turns its
   transform for Look.
 
-The Blueprint is written by `plugins/installed/tests/regenerate_player_character_graph.rs`
+The Blueprint is written by `plugins/installed/tests/plugin_contracts/regenerate_player_character_graph.rs`
 (run with `REGENERATE_PLAYER_CHARACTER=1`), which keeps the layout on a grid and
 every wire consistent; a test fails when the checked-in file is stale.
 
