@@ -1,7 +1,27 @@
-# Plugin_Gameplay
+# Gameplay
 
-`pulsar.gameplay` ("Gameplay") is a plugin of Pulsar-Native. Its one job is to
-register the gameplay roles as scene defaults.
+The parts most games start with: a default player character, the roles of a game (Game Mode, Game State, Player Controller, Player Character), health, score, interaction with objects and on-screen controls.
+
+## Getting started
+
+1. Open **World Settings** and set **Player Character** to the `PlayerCharacter` class of the plugin.
+2. Press **Play**. Move with WASD or the left stick, look with the mouse or right stick, jump with Space.
+
+A level with no player character has a free camera.
+
+## What you need
+
+Pulsar. The plugin comes with the engine and is on by default, so there is nothing to install. A project can turn it off in its `Pulsar.toml`:
+
+```toml
+[plugins]
+"pulsar.gameplay" = false
+```
+
+- The Input and Character plugins, which also come with Pulsar.
+- For interaction blocked by walls, the Physics plugin. For the interaction prompt on screen, the UI plugin.
+
+## What is in it
 
 - **The four roles** (Game Mode, Game State, Player Controller, Player
   Character) are registered here, not in the engine. The traits and ids stay
@@ -51,16 +71,21 @@ register the gameplay roles as scene defaults.
   `CharacterComponent` (`set_move`, `request_jump`, `sprint`, `crouch`) and turns its
   transform for Look.
 
-The Blueprint is written by `plugins/installed/tests/plugin_contracts/regenerate_player_character_graph.rs`
-(run with `REGENERATE_PLAYER_CHARACTER=1`), which keeps the layout on a grid and
-every wire consistent; a test fails when the checked-in file is stale.
-
-The plugin requires the input and character `class` contracts and links neither
-crate.
-
 The level's World Settings has a Player Start field; without it the pawn spawns
 at the origin (the field is new, not yet verified by a run).
 
 Not here yet: looking up and
 down (it needs a camera rig), and a way to copy the class into a project
 with one click.
+
+## For developers
+
+`pulsar.gameplay` ("Gameplay") is a plugin of Pulsar-Native. Its one job is to
+register the gameplay roles as scene defaults.
+
+The Blueprint is written by `plugins/installed/tests/plugin_contracts/regenerate_player_character_graph.rs`
+(run with `REGENERATE_PLAYER_CHARACTER=1`), which keeps the layout on a grid and
+every wire consistent; a test fails when the checked-in file is stale.
+
+The plugin requires the input and character `class` contracts and links neither
+crate.
