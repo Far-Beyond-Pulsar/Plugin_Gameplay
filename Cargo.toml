@@ -8,6 +8,10 @@ repository = "https://github.com/Far-Beyond-Pulsar/Plugin_Gameplay"
 publish = false
 description = "pulsar.gameplay: the gameplay roles as scene defaults, and a default player character the input plugin drives"
 
+[package.metadata.cargo-shear]
+# Named only by what the macros expand to.
+ignored = ["pulsar_reflection", "serde"]
+
 [features]
 # The plugin as a library of its own, loaded by the editor from plugins/editor:
 # cargo build -p <this package> --release --features dll
